@@ -1,7 +1,7 @@
-using N_m3u8DL_RE.CommandLine;
-using N_m3u8DL_RE.Common.Entity;
+using NuGet.CommandLine;
+using NuGet.Common.Entity;
 
-namespace N_m3u8DL_RE.DownloadManager;
+namespace NuGet.DownloadManager;
 
 internal static class LiveRequestTimeoutPolicy
 {

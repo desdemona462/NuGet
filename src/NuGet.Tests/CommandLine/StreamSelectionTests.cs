@@ -1,9 +1,9 @@
 using System.Diagnostics;
 using System.Text.Json;
-using N_m3u8DL_RE.CommandLine;
-using static N_m3u8DL_RE.Tests.TestSupport.DownloadTestHelper;
+using NuGet.CommandLine;
+using static NuGet.Tests.TestSupport.DownloadTestHelper;
 
-namespace N_m3u8DL_RE.Tests.CommandLine;
+namespace NuGet.Tests.CommandLine;
 
 public class StreamSelectionTests
 {
@@ -73,7 +73,7 @@ public class StreamSelectionTests
             var output = await stdout + await stderr;
             Assert.Equal(expectedExitCode, process.ExitCode);
             Assert.DoesNotContain("Unhandled exception", output);
-            Assert.DoesNotContain("at N_m3u8DL_RE.", output);
+            Assert.DoesNotContain("at NuGet.", output);
             var selected = Path.Combine(root, "tmp", "result", "meta_selected.json");
             if (expectedExitCode != 0)
             {

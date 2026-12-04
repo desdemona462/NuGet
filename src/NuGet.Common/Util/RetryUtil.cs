@@ -1,9 +1,9 @@
 using System.Net;
 using System.Net.Sockets;
-using N_m3u8DL_RE.Common.Log;
+using NuGet.Common.Log;
 using Spectre.Console;
 
-namespace N_m3u8DL_RE.Common.Util;
+namespace NuGet.Common.Util;
 
 public static class RetryUtil
 {

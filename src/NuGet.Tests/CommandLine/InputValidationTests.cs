@@ -1,8 +1,8 @@
 using System.CommandLine;
-using N_m3u8DL_RE.CommandLine;
-using N_m3u8DL_RE.Common.Resource;
+using NuGet.CommandLine;
+using NuGet.Common.Resource;
 
-namespace N_m3u8DL_RE.Tests.CommandLine;
+namespace NuGet.Tests.CommandLine;
 
 [Collection("Download console")]
 public sealed class InputValidationTests : IDisposable

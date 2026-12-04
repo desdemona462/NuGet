@@ -1,17 +1,17 @@
-using N_m3u8DL_RE.Common.Resource;
-using N_m3u8DL_RE.Common.Entity;
-using N_m3u8DL_RE.Common.Enum;
-using N_m3u8DL_RE.Common.Log;
-using N_m3u8DL_RE.Common.Util;
-using N_m3u8DL_RE.Config;
-using N_m3u8DL_RE.Crypto;
-using N_m3u8DL_RE.DownloadManager;
-using N_m3u8DL_RE.Entity;
-using N_m3u8DL_RE.Util;
+using NuGet.Common.Resource;
+using NuGet.Common.Entity;
+using NuGet.Common.Enum;
+using NuGet.Common.Log;
+using NuGet.Common.Util;
+using NuGet.Config;
+using NuGet.Crypto;
+using NuGet.DownloadManager;
+using NuGet.Entity;
+using NuGet.Util;
 using Spectre.Console;
 using System.Net;
 
-namespace N_m3u8DL_RE.Downloader;
+namespace NuGet.Downloader;
 
 /// <summary>
 /// 简单下载器

@@ -1,12 +1,12 @@
 using Mp4SubtitleParser;
-using N_m3u8DL_RE.Common.Entity;
-using N_m3u8DL_RE.Common.Enum;
-using N_m3u8DL_RE.Common.Resource;
-using N_m3u8DL_RE.Common.Log;
-using N_m3u8DL_RE.Entity;
+using NuGet.Common.Entity;
+using NuGet.Common.Enum;
+using NuGet.Common.Resource;
+using NuGet.Common.Log;
+using NuGet.Entity;
 using System.Text.RegularExpressions;
 
-namespace N_m3u8DL_RE.Util;
+namespace NuGet.Util;
 
 // 只识别 RE 保存的分片和初始化文件，避免把日志、临时下载及已有输出一起合并。
 internal sealed partial class RecordingTrack

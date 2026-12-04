@@ -1,4 +1,4 @@
-namespace N_m3u8DL_RE.Config;
+namespace NuGet.Config;
 
 /// <summary>
 /// 通过配置环境变量来实现更细节地控制某些逻辑

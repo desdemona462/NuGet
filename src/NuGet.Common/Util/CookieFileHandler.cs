@@ -1,6 +1,6 @@
 using System.Net;
 
-namespace N_m3u8DL_RE.Common.Util;
+namespace NuGet.Common.Util;
 
 internal sealed class CookieFileHandler(HttpMessageHandler innerHandler) : DelegatingHandler(innerHandler)
 {

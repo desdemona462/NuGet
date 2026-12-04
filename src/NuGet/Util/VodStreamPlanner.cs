@@ -1,10 +1,10 @@
-using N_m3u8DL_RE.Common.Resource;
-using N_m3u8DL_RE.Common.Entity;
-using N_m3u8DL_RE.Common.Enum;
-using N_m3u8DL_RE.Common.Log;
-using N_m3u8DL_RE.Entity;
+using NuGet.Common.Resource;
+using NuGet.Common.Entity;
+using NuGet.Common.Enum;
+using NuGet.Common.Log;
+using NuGet.Entity;
 
-namespace N_m3u8DL_RE.Util;
+namespace NuGet.Util;
 
 internal static partial class VodStreamPlanner
 {

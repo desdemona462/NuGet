@@ -1,8 +1,8 @@
-using N_m3u8DL_RE.Common.Entity;
-using N_m3u8DL_RE.Common.Enum;
-using N_m3u8DL_RE.Parser.Config;
+using NuGet.Common.Entity;
+using NuGet.Common.Enum;
+using NuGet.Parser.Config;
 
-namespace N_m3u8DL_RE.Parser.Extractor;
+namespace NuGet.Parser.Extractor;
 
 /// <summary>二进制直链的占位提取器；下载由主程序直接处理。</summary>
 internal sealed class BinaryExtractor(ParserConfig parserConfig) : IExtractor

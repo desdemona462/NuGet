@@ -1,6 +1,6 @@
-﻿using N_m3u8DL_RE.Common.Enum;
+﻿using NuGet.Common.Enum;
 
-namespace N_m3u8DL_RE.Common.Entity;
+namespace NuGet.Common.Entity;
 
 public class EncryptInfo
 {

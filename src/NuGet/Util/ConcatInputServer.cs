@@ -3,9 +3,9 @@ using System.Net;
 using System.Net.Sockets;
 using System.Text;
 using System.Text.Unicode;
-using N_m3u8DL_RE.Common.Resource;
+using NuGet.Common.Resource;
 
-namespace N_m3u8DL_RE.Util;
+namespace NuGet.Util;
 
 // 对外提供可 seek 的连续字节输入，避免 concat 协议同时打开所有分片。
 // 不改写媒体内容或时间戳，也不生成整份中间文件。

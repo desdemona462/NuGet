@@ -2,7 +2,7 @@ using System.CommandLine;
 using System.CommandLine.Help;
 using System.CommandLine.Invocation;
 
-namespace N_m3u8DL_RE.CommandLine;
+namespace NuGet.CommandLine;
 
 internal sealed class UtilityHelpAction : SynchronousCommandLineAction
 {

@@ -2,7 +2,7 @@
 using System.Text;
 using System.Text.RegularExpressions;
 
-namespace N_m3u8DL_RE.Common.Entity;
+namespace NuGet.Common.Entity;
 
 public partial class WebVttSub
 {

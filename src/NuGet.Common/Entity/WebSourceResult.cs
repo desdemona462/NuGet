@@ -1,4 +1,4 @@
-namespace N_m3u8DL_RE.Common.Entity;
+namespace NuGet.Common.Entity;
 
 /// <summary>
 /// 加载 URL 的结果。二进制内容和 HTTP 直播 TS 保留首次请求的响应流及已读取的前缀。

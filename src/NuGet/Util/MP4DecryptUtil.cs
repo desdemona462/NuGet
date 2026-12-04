@@ -1,11 +1,11 @@
 ﻿using Mp4SubtitleParser;
-using N_m3u8DL_RE.Common.Log;
-using N_m3u8DL_RE.Common.Resource;
+using NuGet.Common.Log;
+using NuGet.Common.Resource;
 using System.Diagnostics;
 using System.Text.RegularExpressions;
-using N_m3u8DL_RE.Enum;
+using NuGet.Enum;
 
-namespace N_m3u8DL_RE.Util;
+namespace NuGet.Util;
 
 internal static partial class MP4DecryptUtil
 {

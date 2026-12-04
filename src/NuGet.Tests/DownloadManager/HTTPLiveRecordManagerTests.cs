@@ -1,16 +1,16 @@
 using System.Net;
 using System.Net.Sockets;
 using System.Text;
-using N_m3u8DL_RE.Util;
-using N_m3u8DL_RE.CommandLine;
-using N_m3u8DL_RE.Common.Enum;
-using N_m3u8DL_RE.Common.Log;
-using N_m3u8DL_RE.Config;
-using N_m3u8DL_RE.DownloadManager;
-using N_m3u8DL_RE.Parser;
-using N_m3u8DL_RE.Parser.Config;
+using NuGet.Util;
+using NuGet.CommandLine;
+using NuGet.Common.Enum;
+using NuGet.Common.Log;
+using NuGet.Config;
+using NuGet.DownloadManager;
+using NuGet.Parser;
+using NuGet.Parser.Config;
 
-namespace N_m3u8DL_RE.Tests.DownloadManager;
+namespace NuGet.Tests.DownloadManager;
 
 public class HTTPLiveRecordManagerTests
 {

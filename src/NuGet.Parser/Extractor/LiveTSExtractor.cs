@@ -1,9 +1,9 @@
-﻿using N_m3u8DL_RE.Common.Entity;
-using N_m3u8DL_RE.Common.Enum;
-using N_m3u8DL_RE.Common.Resource;
-using N_m3u8DL_RE.Parser.Config;
+﻿using NuGet.Common.Entity;
+using NuGet.Common.Enum;
+using NuGet.Common.Resource;
+using NuGet.Parser.Config;
 
-namespace N_m3u8DL_RE.Parser.Extractor;
+namespace NuGet.Parser.Extractor;
 
 internal class LiveTSExtractor : IExtractor
 {

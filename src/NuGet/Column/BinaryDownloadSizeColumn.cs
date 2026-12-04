@@ -1,9 +1,9 @@
 using System.Collections.Concurrent;
-using N_m3u8DL_RE.Common.Util;
+using NuGet.Common.Util;
 using Spectre.Console;
 using Spectre.Console.Rendering;
 
-namespace N_m3u8DL_RE.Column;
+namespace NuGet.Column;
 
 internal sealed class BinaryDownloadSizeColumn(ConcurrentDictionary<int, long> sizes, long? totalSize) : ProgressColumn
 {

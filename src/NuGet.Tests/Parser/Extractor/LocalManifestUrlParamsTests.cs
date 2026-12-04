@@ -1,10 +1,10 @@
 using System.Web;
-using N_m3u8DL_RE.Common.Entity;
-using N_m3u8DL_RE.Common.Enum;
-using N_m3u8DL_RE.Parser;
-using N_m3u8DL_RE.Parser.Config;
+using NuGet.Common.Entity;
+using NuGet.Common.Enum;
+using NuGet.Parser;
+using NuGet.Parser.Config;
 
-namespace N_m3u8DL_RE.Tests.Parser.Extractor;
+namespace NuGet.Tests.Parser.Extractor;
 
 public class LocalManifestUrlParamsTests
 {

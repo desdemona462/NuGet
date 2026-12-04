@@ -1,6 +1,6 @@
 using Spectre.Console;
 
-namespace N_m3u8DL_RE.Column;
+namespace NuGet.Column;
 
 // 只限制显示采样，不影响下载端的实时计数；每个任务独立计时。
 internal sealed class ProgressSample<T>(TimeProvider? timeProvider = null)

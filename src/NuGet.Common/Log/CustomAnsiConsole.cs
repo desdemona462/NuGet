@@ -2,7 +2,7 @@
 using System.Text.RegularExpressions;
 using Spectre.Console;
 
-namespace N_m3u8DL_RE.Common.Log;
+namespace NuGet.Common.Log;
 
 public partial class NonAnsiWriter(TextWriter? output = null) : TextWriter
 {

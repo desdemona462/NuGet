@@ -1,7 +1,7 @@
 using System.Net;
 using System.Text.RegularExpressions;
 
-namespace N_m3u8DL_RE.Common.Util;
+namespace NuGet.Common.Util;
 
 internal sealed record FileCookie(string Domain, bool HostOnly, string Path, bool Secure, bool HttpOnly,
     DateTimeOffset? Expires, string Name, string Value)

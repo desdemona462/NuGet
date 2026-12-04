@@ -1,8 +1,8 @@
-using N_m3u8DL_RE.Common.Log;
+using NuGet.Common.Log;
 using Spectre.Console;
 using System.Text.RegularExpressions;
 
-namespace N_m3u8DL_RE.Tests.Common.Log;
+namespace NuGet.Tests.Common.Log;
 
 [Collection("Download console")]
 public class LoggerOutputTests : IDisposable

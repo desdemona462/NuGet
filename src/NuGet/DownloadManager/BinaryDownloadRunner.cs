@@ -1,16 +1,16 @@
 using System.Collections.Concurrent;
 using System.Diagnostics;
 using System.Text;
-using N_m3u8DL_RE.Column;
-using N_m3u8DL_RE.CommandLine;
-using N_m3u8DL_RE.Common.Entity;
-using N_m3u8DL_RE.Common.Log;
-using N_m3u8DL_RE.Common.Resource;
-using N_m3u8DL_RE.Common.Util;
-using N_m3u8DL_RE.Util;
+using NuGet.Column;
+using NuGet.CommandLine;
+using NuGet.Common.Entity;
+using NuGet.Common.Log;
+using NuGet.Common.Resource;
+using NuGet.Common.Util;
+using NuGet.Util;
 using Spectre.Console;
 
-namespace N_m3u8DL_RE.DownloadManager;
+namespace NuGet.DownloadManager;
 
 /// <summary>
 /// 处理二进制直链的输出文件名、命令行选项和下载进度。

@@ -1,16 +1,16 @@
-using N_m3u8DL_RE.Common.Entity;
-using N_m3u8DL_RE.Common.Enum;
-using N_m3u8DL_RE.Common.Log;
-using N_m3u8DL_RE.Common.Util;
-using N_m3u8DL_RE.Parser.Config;
-using N_m3u8DL_RE.Parser.Constants;
-using N_m3u8DL_RE.Parser.Util;
+using NuGet.Common.Entity;
+using NuGet.Common.Enum;
+using NuGet.Common.Log;
+using NuGet.Common.Util;
+using NuGet.Parser.Config;
+using NuGet.Parser.Constants;
+using NuGet.Parser.Util;
 using System.Globalization;
 using System.Text.RegularExpressions;
 using System.Xml;
 using System.Xml.Linq;
 
-namespace N_m3u8DL_RE.Parser.Extractor;
+namespace NuGet.Parser.Extractor;
 
 // https://blog.csdn.net/leek5533/article/details/117750191
 internal partial class DASHExtractor2 : IExtractor

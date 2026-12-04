@@ -2,9 +2,9 @@ using System.Buffers.Binary;
 using System.Globalization;
 using System.Text.Json;
 using Mp4SubtitleParser;
-using static N_m3u8DL_RE.Tests.TestSupport.DownloadTestHelper;
+using static NuGet.Tests.TestSupport.DownloadTestHelper;
 
-namespace N_m3u8DL_RE.Tests.Parser;
+namespace NuGet.Tests.Parser;
 
 public sealed class MP4MediaInfoTests : IDisposable
 {

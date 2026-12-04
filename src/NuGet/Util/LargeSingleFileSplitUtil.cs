@@ -1,8 +1,8 @@
-﻿using N_m3u8DL_RE.Common.Entity;
-using N_m3u8DL_RE.Common.Log;
-using N_m3u8DL_RE.Common.Util;
+﻿using NuGet.Common.Entity;
+using NuGet.Common.Log;
+using NuGet.Common.Util;
 
-namespace N_m3u8DL_RE.Util;
+namespace NuGet.Util;
 
 internal static class LargeSingleFileSplitUtil
 {

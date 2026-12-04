@@ -1,8 +1,8 @@
-using N_m3u8DL_RE.Common.Entity;
-using N_m3u8DL_RE.Util;
-using static N_m3u8DL_RE.Tests.TestSupport.DownloadTestHelper;
+using NuGet.Common.Entity;
+using NuGet.Util;
+using static NuGet.Tests.TestSupport.DownloadTestHelper;
 
-namespace N_m3u8DL_RE.Tests.Util;
+namespace NuGet.Tests.Util;
 
 public class PartNormalizationTests
 {

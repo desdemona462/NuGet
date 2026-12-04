@@ -3,7 +3,7 @@ using Spectre.Console.Rendering;
 using System.Text;
 using System.Text.RegularExpressions;
 
-namespace N_m3u8DL_RE.Common.Log;
+namespace NuGet.Common.Log;
 
 public static partial class Logger
 {

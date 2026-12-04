@@ -1,6 +1,6 @@
 ﻿using Mp4SubtitleParser;
-using N_m3u8DL_RE.Common.Entity;
-using N_m3u8DL_RE.Common.Util;
+using NuGet.Common.Entity;
+using NuGet.Common.Util;
 using System.Text;
 using System.Text.RegularExpressions;
 
@@ -9,7 +9,7 @@ using System.Text.RegularExpressions;
 // https://github.com/yt-dlp/yt-dlp/blob/3639df54c3298e35b5ae2a96a25bc4d3c38950d0/yt_dlp/downloader/ism.py
 // https://github.com/google/ExoPlayer/blob/a9444c880230d2c2c79097e89259ce0b9f80b87d/library/extractor/src/main/java/com/google/android/exoplayer2/video/HevcConfig.java#L38
 // https://github.com/sannies/mp4parser/blob/master/isoparser/src/main/java/org/mp4parser/boxes/iso14496/part15/HevcDecoderConfigurationRecord.java
-namespace N_m3u8DL_RE.Parser.Mp4;
+namespace NuGet.Parser.Mp4;
 
 public partial class MSSMoovProcessor
 {

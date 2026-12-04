@@ -1,7 +1,7 @@
-using N_m3u8DL_RE.Common.Entity;
-using N_m3u8DL_RE.Common.Enum;
+using NuGet.Common.Entity;
+using NuGet.Common.Enum;
 
-namespace N_m3u8DL_RE.DownloadManager;
+namespace NuGet.DownloadManager;
 
 /// <summary>
 /// 计算直播列表的刷新间隔，避免历史分片过多时等待过久。

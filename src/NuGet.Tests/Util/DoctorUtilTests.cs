@@ -1,7 +1,7 @@
-using N_m3u8DL_RE.Util;
-using N_m3u8DL_RE.Enum;
+using NuGet.Util;
+using NuGet.Enum;
 
-namespace N_m3u8DL_RE.Tests.Util;
+namespace NuGet.Tests.Util;
 
 public sealed class DoctorUtilTests : IDisposable
 {

@@ -1,7 +1,7 @@
-using N_m3u8DL_RE.Common.Entity;
-using N_m3u8DL_RE.Util;
+using NuGet.Common.Entity;
+using NuGet.Util;
 
-namespace N_m3u8DL_RE.DownloadManager;
+namespace NuGet.DownloadManager;
 
 internal sealed class LiveSegmentTracker
 {

@@ -1,8 +1,8 @@
-﻿using N_m3u8DL_RE.Common.Enum;
+﻿using NuGet.Common.Enum;
 using System.Text;
 using System.Text.RegularExpressions;
 
-namespace N_m3u8DL_RE.Entity;
+namespace NuGet.Entity;
 
 public class StreamFilter
 {

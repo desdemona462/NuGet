@@ -1,12 +1,12 @@
-﻿using N_m3u8DL_RE.Common.Entity;
-using N_m3u8DL_RE.Common.Enum;
-using N_m3u8DL_RE.Common.Log;
-using N_m3u8DL_RE.Common.Util;
-using N_m3u8DL_RE.Parser.Config;
-using N_m3u8DL_RE.Parser.Processor;
-using N_m3u8DL_RE.Parser.Processor.HLS;
+﻿using NuGet.Common.Entity;
+using NuGet.Common.Enum;
+using NuGet.Common.Log;
+using NuGet.Common.Util;
+using NuGet.Parser.Config;
+using NuGet.Parser.Processor;
+using NuGet.Parser.Processor.HLS;
 
-namespace N_m3u8DL_RE.Processor;
+namespace NuGet.Processor;
 
 internal class DemoProcessor2 : KeyProcessor
 {

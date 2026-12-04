@@ -1,19 +1,19 @@
-using N_m3u8DL_RE.Common.Log;
-using N_m3u8DL_RE.Common.Entity;
-using N_m3u8DL_RE.Common.Resource;
-using N_m3u8DL_RE.Config;
-using N_m3u8DL_RE.DownloadManager;
-using N_m3u8DL_RE.Entity;
-using N_m3u8DL_RE.Enum;
-using N_m3u8DL_RE.Parser;
-using N_m3u8DL_RE.Parser.Config;
-using N_m3u8DL_RE.Util;
+using NuGet.Common.Log;
+using NuGet.Common.Entity;
+using NuGet.Common.Resource;
+using NuGet.Config;
+using NuGet.DownloadManager;
+using NuGet.Entity;
+using NuGet.Enum;
+using NuGet.Parser;
+using NuGet.Parser.Config;
+using NuGet.Util;
 using System.Buffers.Binary;
 using System.Globalization;
-using N_m3u8DL_RE.Tests.TestSupport;
-using static N_m3u8DL_RE.Tests.TestSupport.DownloadTestHelper;
+using NuGet.Tests.TestSupport;
+using static NuGet.Tests.TestSupport.DownloadTestHelper;
 
-namespace N_m3u8DL_RE.Tests.DownloadManager;
+namespace NuGet.Tests.DownloadManager;
 
 [Collection("Download console")]
 public class VodPartLoggingTests

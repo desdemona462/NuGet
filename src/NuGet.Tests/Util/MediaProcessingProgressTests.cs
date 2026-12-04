@@ -1,20 +1,20 @@
-using N_m3u8DL_RE.Column;
-using N_m3u8DL_RE.Common.Resource;
-using N_m3u8DL_RE.Common.Log;
-using N_m3u8DL_RE.Common.Enum;
-using N_m3u8DL_RE.Config;
-using N_m3u8DL_RE.DownloadManager;
-using N_m3u8DL_RE.Parser;
-using N_m3u8DL_RE.Parser.Config;
-using N_m3u8DL_RE.Entity;
-using N_m3u8DL_RE.Enum;
-using N_m3u8DL_RE.Util;
+using NuGet.Column;
+using NuGet.Common.Resource;
+using NuGet.Common.Log;
+using NuGet.Common.Enum;
+using NuGet.Config;
+using NuGet.DownloadManager;
+using NuGet.Parser;
+using NuGet.Parser.Config;
+using NuGet.Entity;
+using NuGet.Enum;
+using NuGet.Util;
 using Spectre.Console;
 using Spectre.Console.Rendering;
 using System.Collections.Concurrent;
-using static N_m3u8DL_RE.Tests.TestSupport.DownloadTestHelper;
+using static NuGet.Tests.TestSupport.DownloadTestHelper;
 
-namespace N_m3u8DL_RE.Tests.Util;
+namespace NuGet.Tests.Util;
 
 [Collection("Download console")]
 public class MediaProcessingProgressTests

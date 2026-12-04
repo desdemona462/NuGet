@@ -17,24 +17,24 @@ try {
     }
     $script | Out-String | Invoke-Expression
     $cases = @(
-        @{ Line = 'N_m3u8DL-RE mux --muxer '; Expected = @('ffmpeg', 'mkvmerge') }
-        @{ Line = 'N_m3u8DL-RE --sub-'; Expected = @('--sub-format', '--sub-only') }
-        @{ Line = 'N_m3u8DL-RE --sub-format '; Expected = @('SRT', 'VTT') }
-        @{ Line = 'N_m3u8DL-RE --sub-format V'; Expected = @('VTT') }
-        @{ Line = 'N_m3u8DL-RE --log-level '; Expected = @('DEBUG', 'ERROR', 'INFO', 'OFF', 'WARN') }
-        @{ Line = 'N_m3u8DL-RE --ui-language '; Expected = @('en-US', 'zh-CN', 'zh-TW') }
-        @{ Line = 'N_m3u8DL-RE --custom-hls-scope '; Expected = @('ALL', 'AUDIO', 'VIDEO') }
-        @{ Line = 'N_m3u8DL-RE --generate-completion '; Expected = @('powershell') }
-        @{ Line = "N_m3u8DL-RE --save-dir 'one two' --sub-format V"; Expected = @('VTT') }
-        @{ Line = 'N_m3u8DL-RE --save-dir "one two" --sub-format V'; Expected = @('VTT') }
-        @{ Line = "N_m3u8DL-RE --save-dir '中文路径' --sub-format V"; Expected = @('VTT') }
-        @{ Line = "N_m3u8DL-RE --sub-format 'V"; Expected = @("'VTT'") }
-        @{ Line = 'N_m3u8DL-RE --sub-format "V'; Expected = @('"VTT"') }
-        @{ Line = 'N_m3u8DL-RE --save-dir "C:\one two\" --sub-format V'; Expected = @('VTT') }
-        @{ Line = 'Get-Date; N_m3u8DL-RE --sub-format V'; Expected = @('VTT') }
+        @{ Line = 'NuGet mux --muxer '; Expected = @('ffmpeg', 'mkvmerge') }
+        @{ Line = 'NuGet --sub-'; Expected = @('--sub-format', '--sub-only') }
+        @{ Line = 'NuGet --sub-format '; Expected = @('SRT', 'VTT') }
+        @{ Line = 'NuGet --sub-format V'; Expected = @('VTT') }
+        @{ Line = 'NuGet --log-level '; Expected = @('DEBUG', 'ERROR', 'INFO', 'OFF', 'WARN') }
+        @{ Line = 'NuGet --ui-language '; Expected = @('en-US', 'zh-CN', 'zh-TW') }
+        @{ Line = 'NuGet --custom-hls-scope '; Expected = @('ALL', 'AUDIO', 'VIDEO') }
+        @{ Line = 'NuGet --generate-completion '; Expected = @('powershell') }
+        @{ Line = "NuGet --save-dir 'one two' --sub-format V"; Expected = @('VTT') }
+        @{ Line = 'NuGet --save-dir "one two" --sub-format V'; Expected = @('VTT') }
+        @{ Line = "NuGet --save-dir '中文路径' --sub-format V"; Expected = @('VTT') }
+        @{ Line = "NuGet --sub-format 'V"; Expected = @("'VTT'") }
+        @{ Line = 'NuGet --sub-format "V'; Expected = @('"VTT"') }
+        @{ Line = 'NuGet --save-dir "C:\one two\" --sub-format V'; Expected = @('VTT') }
+        @{ Line = 'Get-Date; NuGet --sub-format V'; Expected = @('VTT') }
         @{ Line = "& '$($binary.Replace("'", "''"))' --sub-format V"; Expected = @('VTT') }
-        @{ Line = 'N_m3u8DL-RE --sub-format V --log-level INFO'; Cursor = 26; Expected = @('VTT') }
-        @{ Line = 'N_m3u8DL-RE $(throw "must not execute") --sub-format V'; Expected = @('VTT') }
+        @{ Line = 'NuGet --sub-format V --log-level INFO'; Cursor = 26; Expected = @('VTT') }
+        @{ Line = 'NuGet $(throw "must not execute") --sub-format V'; Expected = @('VTT') }
     )
     foreach ($case in $cases) {
         $cursor = $case.Line.Length
@@ -61,7 +61,7 @@ try {
         throw 'Completion failed for an executable path containing spaces'
     }
     Set-Location $fixture
-    foreach ($line in @('N_m3u8DL-RE --save-dir ./med', 'N_m3u8DL-RE ./fi')) {
+    foreach ($line in @('NuGet --save-dir ./med', 'NuGet ./fi')) {
         $result = TabExpansion2 $line $line.Length
         if ($result.CompletionMatches.Count -ne 1) {
             throw "Expected a path completion for $line"
@@ -76,7 +76,7 @@ try {
     $previousTerm = $env:TERM
     try {
         $env:TERM = 'xterm-256color'
-        $line = 'N_m3u8DL-RE --sub-'
+        $line = 'NuGet --sub-'
         $output = @(& $binary "[suggest:$($line.Length)]" $line)
         if ($LASTEXITCODE -ne 0 -or ($output -join '|') -cne '--sub-format|--sub-only') {
             throw 'Completion output contains unexpected text or terminal control sequences'

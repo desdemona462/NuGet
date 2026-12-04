@@ -1,8 +1,8 @@
 using System.Web;
-using N_m3u8DL_RE.Parser.Config;
-using N_m3u8DL_RE.Parser.Processor;
+using NuGet.Parser.Config;
+using NuGet.Parser.Processor;
 
-namespace N_m3u8DL_RE.Tests.Parser.Processor;
+namespace NuGet.Tests.Parser.Processor;
 
 public class DefaultUrlProcessorTests
 {

@@ -1,6 +1,6 @@
-using N_m3u8DL_RE.Common.Entity;
+using NuGet.Common.Entity;
 
-namespace N_m3u8DL_RE.DownloadManager;
+namespace NuGet.DownloadManager;
 
 internal sealed class LiveSegmentNotFoundPolicy(bool isHls)
 {

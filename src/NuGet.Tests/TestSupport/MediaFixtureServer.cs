@@ -3,7 +3,7 @@ using System.Net;
 using System.Net.Sockets;
 using System.Text;
 
-namespace N_m3u8DL_RE.Tests.TestSupport;
+namespace NuGet.Tests.TestSupport;
 
 // 点播和直播共用的本地 HTTP 服务；请求计数和清单回调均属于当前实例。
 internal sealed class MediaFixtureServer : IAsyncDisposable

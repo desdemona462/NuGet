@@ -1,10 +1,10 @@
 using System.Diagnostics;
 using System.Net;
-using N_m3u8DL_RE.CommandLine;
-using N_m3u8DL_RE.Tests.TestSupport;
-using static N_m3u8DL_RE.Tests.TestSupport.DownloadTestHelper;
+using NuGet.CommandLine;
+using NuGet.Tests.TestSupport;
+using static NuGet.Tests.TestSupport.DownloadTestHelper;
 
-namespace N_m3u8DL_RE.Tests.CommandLine;
+namespace NuGet.Tests.CommandLine;
 
 public class RecordingExitCodeTests
 {

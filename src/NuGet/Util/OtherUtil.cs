@@ -1,10 +1,10 @@
-﻿using N_m3u8DL_RE.Enum;
+﻿using NuGet.Enum;
 using System.IO.Compression;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.RegularExpressions;
 
-namespace N_m3u8DL_RE.Util;
+namespace NuGet.Util;
 
 internal static partial class OtherUtil
 {

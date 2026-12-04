@@ -1,9 +1,9 @@
-﻿using N_m3u8DL_RE.Common.Entity;
-using N_m3u8DL_RE.Common.JsonConverter;
+﻿using NuGet.Common.Entity;
+using NuGet.Common.JsonConverter;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace N_m3u8DL_RE.Common.Util;
+namespace NuGet.Common.Util;
 
 public static class GlobalUtil
 {

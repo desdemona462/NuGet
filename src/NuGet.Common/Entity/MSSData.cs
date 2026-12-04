@@ -1,4 +1,4 @@
-﻿namespace N_m3u8DL_RE.Common.Entity;
+﻿namespace NuGet.Common.Entity;
 
 public class MSSData
 {

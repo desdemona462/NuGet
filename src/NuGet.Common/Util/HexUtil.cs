@@ -1,4 +1,4 @@
-namespace N_m3u8DL_RE.Common.Util;
+namespace NuGet.Common.Util;
 
 public static class HexUtil
 {

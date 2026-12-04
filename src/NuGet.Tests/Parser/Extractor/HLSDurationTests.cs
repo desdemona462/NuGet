@@ -1,9 +1,9 @@
 using System.Globalization;
-using N_m3u8DL_RE.Common.Resource;
-using N_m3u8DL_RE.Parser.Config;
-using N_m3u8DL_RE.Parser.Extractor;
+using NuGet.Common.Resource;
+using NuGet.Parser.Config;
+using NuGet.Parser.Extractor;
 
-namespace N_m3u8DL_RE.Tests.Parser.Extractor;
+namespace NuGet.Tests.Parser.Extractor;
 
 public class HLSDurationTests
 {

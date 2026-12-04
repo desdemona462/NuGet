@@ -1,8 +1,8 @@
-﻿using N_m3u8DL_RE.Parser.Constants;
+﻿using NuGet.Parser.Constants;
 using System.Globalization;
 using System.Text.RegularExpressions;
 
-namespace N_m3u8DL_RE.Parser.Util;
+namespace NuGet.Parser.Util;
 
 public static partial class ParserUtil
 {

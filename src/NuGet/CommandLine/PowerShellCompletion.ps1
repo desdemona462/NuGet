@@ -11,7 +11,7 @@
 
             # 用 AST 还原光标前的参数，统一单双引号，并去掉 &、可执行文件路径等 PowerShell 语法。
             # 只读取语法树中的文本，不求值变量或执行用户输入中的表达式。
-            $commandLine = 'N_m3u8DL-RE'
+            $commandLine = 'NuGet'
             foreach ($element in $commandAst.CommandElements | Select-Object -Skip 1) {
                 if ($element.Extent.EndOffset -ge $cursorPosition) {
                     break
@@ -82,7 +82,7 @@
 
     # Windows PowerShell 5.1 在未指定 ParameterName 时注册原生命令补全，无需 -Native。
     $registration = @{
-        CommandName = @('N_m3u8DL-RE', 'N_m3u8DL-RE.exe')
+        CommandName = @('NuGet', 'NuGet.exe')
         ScriptBlock = $completer
     }
     if ((Get-Command Register-ArgumentCompleter).Parameters.ContainsKey('Native')) {

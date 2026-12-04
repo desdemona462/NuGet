@@ -4,12 +4,12 @@ using System.Runtime.InteropServices;
 using System.Runtime.CompilerServices;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using N_m3u8DL_RE.CommandLine;
-using N_m3u8DL_RE.Common.Resource;
-using N_m3u8DL_RE.Enum;
+using NuGet.CommandLine;
+using NuGet.Common.Resource;
+using NuGet.Enum;
 using Spectre.Console;
 
-namespace N_m3u8DL_RE.Util;
+namespace NuGet.Util;
 
 internal sealed record DoctorTool(string Name, bool Required, bool Configured, string? Path,
     string Status, string? Version, int? ExitCode, string? Detail);

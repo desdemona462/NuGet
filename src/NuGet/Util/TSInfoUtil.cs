@@ -1,6 +1,6 @@
 using System.Text;
 
-namespace N_m3u8DL_RE.Util;
+namespace NuGet.Util;
 
 // 从有限的 TS 样本读取节目元数据；坏包、残缺 section 和未知描述符不会影响录制。
 internal static class TSInfoUtil

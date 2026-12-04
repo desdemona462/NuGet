@@ -1,8 +1,8 @@
-using N_m3u8DL_RE.Parser.Config;
-using N_m3u8DL_RE.Parser.Extractor;
+using NuGet.Parser.Config;
+using NuGet.Parser.Extractor;
 using Shouldly;
 
-namespace N_m3u8DL_RE.Tests.Parser.Extractor;
+namespace NuGet.Tests.Parser.Extractor;
 
 public class DASHHexNumberTests
 {

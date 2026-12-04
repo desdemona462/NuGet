@@ -1,10 +1,10 @@
 using System.Diagnostics;
 using System.Globalization;
 using System.Text.Json;
-using N_m3u8DL_RE.CommandLine;
-using N_m3u8DL_RE.Common.Log;
+using NuGet.CommandLine;
+using NuGet.Common.Log;
 
-namespace N_m3u8DL_RE.Tests.TestSupport;
+namespace NuGet.Tests.TestSupport;
 
 // 共用的工具调用、媒体生成及校验方法；每次调用创建独立的选项和进程。
 internal static class DownloadTestHelper

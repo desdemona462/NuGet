@@ -1,6 +1,6 @@
-using N_m3u8DL_RE.Common.Log;
+using NuGet.Common.Log;
 
-namespace N_m3u8DL_RE.Common.Util;
+namespace NuGet.Common.Util;
 
 internal sealed class HttpResponseLoggingHandler(HttpMessageHandler innerHandler) : DelegatingHandler(innerHandler)
 {

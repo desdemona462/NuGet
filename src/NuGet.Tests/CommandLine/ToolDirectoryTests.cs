@@ -1,10 +1,10 @@
 using System.CommandLine;
 using System.Text.Json;
-using N_m3u8DL_RE.CommandLine;
-using N_m3u8DL_RE.Common.Resource;
-using static N_m3u8DL_RE.Tests.TestSupport.DownloadTestHelper;
+using NuGet.CommandLine;
+using NuGet.Common.Resource;
+using static NuGet.Tests.TestSupport.DownloadTestHelper;
 
-namespace N_m3u8DL_RE.Tests.CommandLine;
+namespace NuGet.Tests.CommandLine;
 
 [Collection("Download console")]
 public sealed class ToolDirectoryTests : IDisposable

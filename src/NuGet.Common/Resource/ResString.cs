@@ -1,4 +1,4 @@
-﻿namespace N_m3u8DL_RE.Common.Resource;
+﻿namespace NuGet.Common.Resource;
 
 public static class ResString
 {

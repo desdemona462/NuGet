@@ -1,4 +1,4 @@
-﻿using N_m3u8DL_RE.Common.Entity;
+﻿using NuGet.Common.Entity;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Xml;

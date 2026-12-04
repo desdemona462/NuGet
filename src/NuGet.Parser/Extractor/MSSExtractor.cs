@@ -1,15 +1,15 @@
-﻿using N_m3u8DL_RE.Common.Entity;
-using N_m3u8DL_RE.Common.Enum;
-using N_m3u8DL_RE.Common.Log;
-using N_m3u8DL_RE.Common.Util;
-using N_m3u8DL_RE.Parser.Config;
-using N_m3u8DL_RE.Parser.Constants;
-using N_m3u8DL_RE.Parser.Mp4;
-using N_m3u8DL_RE.Parser.Util;
+﻿using NuGet.Common.Entity;
+using NuGet.Common.Enum;
+using NuGet.Common.Log;
+using NuGet.Common.Util;
+using NuGet.Parser.Config;
+using NuGet.Parser.Constants;
+using NuGet.Parser.Mp4;
+using NuGet.Parser.Util;
 using System.Text.RegularExpressions;
 using System.Xml.Linq;
 
-namespace N_m3u8DL_RE.Parser.Extractor;
+namespace NuGet.Parser.Extractor;
 
 // Microsoft Smooth Streaming
 // https://test.playready.microsoft.com/smoothstreaming/SSWSS720H264/SuperSpeedway_720.ism/manifest

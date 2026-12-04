@@ -4,10 +4,10 @@ using System.Diagnostics;
 using System.Globalization;
 using System.Security.Cryptography;
 using System.Text;
-using N_m3u8DL_RE.Common.Entity;
-using N_m3u8DL_RE.Common.Util;
+using NuGet.Common.Entity;
+using NuGet.Common.Util;
 
-namespace N_m3u8DL_RE.DownloadManager;
+namespace NuGet.DownloadManager;
 
 /// <summary>
 /// 直链文件下载：并发获取相邻的 Range 块，由一个写入者按偏移顺序写入文件。

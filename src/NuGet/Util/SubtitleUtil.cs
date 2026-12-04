@@ -1,8 +1,8 @@
-﻿using N_m3u8DL_RE.Common.Entity;
-using N_m3u8DL_RE.Common.Log;
-using N_m3u8DL_RE.Common.Resource;
+﻿using NuGet.Common.Entity;
+using NuGet.Common.Log;
+using NuGet.Common.Resource;
 
-namespace N_m3u8DL_RE.Util;
+namespace NuGet.Util;
 
 internal static class SubtitleUtil
 {

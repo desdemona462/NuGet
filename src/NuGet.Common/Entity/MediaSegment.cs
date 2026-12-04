@@ -1,7 +1,7 @@
-﻿using N_m3u8DL_RE.Common.Enum;
+﻿using NuGet.Common.Enum;
 using System.Text.Json.Serialization;
 
-namespace N_m3u8DL_RE.Common.Entity;
+namespace NuGet.Common.Entity;
 
 public class MediaSegment
 {

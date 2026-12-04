@@ -1,8 +1,8 @@
-﻿using N_m3u8DL_RE.Common.Enum;
-using N_m3u8DL_RE.Common.Log;
-using N_m3u8DL_RE.Parser.Config;
+﻿using NuGet.Common.Enum;
+using NuGet.Common.Log;
+using NuGet.Parser.Config;
 
-namespace N_m3u8DL_RE.Parser.Processor.DASH;
+namespace NuGet.Parser.Processor.DASH;
 
 /// <summary>
 /// MPD自动补充Namespace

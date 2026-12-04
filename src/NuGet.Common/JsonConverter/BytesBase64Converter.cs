@@ -1,7 +1,7 @@
 ﻿using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace N_m3u8DL_RE.Common.JsonConverter;
+namespace NuGet.Common.JsonConverter;
 
 internal class BytesBase64Converter : JsonConverter<byte[]>
 {

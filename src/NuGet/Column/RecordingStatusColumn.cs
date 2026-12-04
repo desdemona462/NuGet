@@ -1,7 +1,7 @@
 ﻿using Spectre.Console;
 using Spectre.Console.Rendering;
 
-namespace N_m3u8DL_RE.Column;
+namespace NuGet.Column;
 
 internal class RecordingStatusColumn : ProgressColumn
 {

@@ -1,7 +1,7 @@
-using N_m3u8DL_RE.Common.Entity;
-using N_m3u8DL_RE.Common.Enum;
+using NuGet.Common.Entity;
+using NuGet.Common.Enum;
 
-namespace N_m3u8DL_RE.Util;
+namespace NuGet.Util;
 
 internal static partial class VodStreamPlanner
 {

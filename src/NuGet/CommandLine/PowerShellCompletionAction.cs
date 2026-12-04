@@ -1,8 +1,8 @@
 using System.CommandLine;
 using System.CommandLine.Invocation;
-using N_m3u8DL_RE.Common.Resource;
+using NuGet.Common.Resource;
 
-namespace N_m3u8DL_RE.CommandLine;
+namespace NuGet.CommandLine;
 
 internal sealed class PowerShellCompletionAction : SynchronousCommandLineAction
 {
@@ -21,7 +21,7 @@ internal sealed class PowerShellCompletionAction : SynchronousCommandLineAction
 
         // 脚本作为资源编译进可执行文件，Native AOT 发布也无需携带独立的 .ps1 文件。
         using var stream = typeof(PowerShellCompletionAction).Assembly
-            .GetManifestResourceStream("N_m3u8DL_RE.CommandLine.PowerShellCompletion.ps1")!;
+            .GetManifestResourceStream("NuGet.CommandLine.PowerShellCompletion.ps1")!;
         using var reader = new StreamReader(stream);
         Console.Write(reader.ReadToEnd());
         return 0;

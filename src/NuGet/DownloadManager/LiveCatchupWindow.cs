@@ -1,8 +1,8 @@
-using N_m3u8DL_RE.Common.Entity;
-using N_m3u8DL_RE.Common.Enum;
-using N_m3u8DL_RE.Common.Resource;
+using NuGet.Common.Entity;
+using NuGet.Common.Enum;
+using NuGet.Common.Resource;
 
-namespace N_m3u8DL_RE.DownloadManager;
+namespace NuGet.DownloadManager;
 
 internal sealed class LiveCatchupWindow(DateTimeOffset start, TimeSpan? duration)
 {

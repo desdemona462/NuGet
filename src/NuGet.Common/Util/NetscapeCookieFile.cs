@@ -1,8 +1,8 @@
 using System.Globalization;
-using N_m3u8DL_RE.Common.Log;
-using N_m3u8DL_RE.Common.Resource;
+using NuGet.Common.Log;
+using NuGet.Common.Resource;
 
-namespace N_m3u8DL_RE.Common.Util;
+namespace NuGet.Common.Util;
 
 internal static class NetscapeCookieFile
 {

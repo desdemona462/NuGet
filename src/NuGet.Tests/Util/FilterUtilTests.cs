@@ -1,10 +1,10 @@
 using System.Text.RegularExpressions;
-using N_m3u8DL_RE.Common.Entity;
-using N_m3u8DL_RE.Util;
+using NuGet.Common.Entity;
+using NuGet.Util;
 using Shouldly;
-using N_m3u8DL_RE.Entity;
+using NuGet.Entity;
 
-namespace N_m3u8DL_RE.Tests.Util;
+namespace NuGet.Tests.Util;
 
 public class FilterUtilTests
 {

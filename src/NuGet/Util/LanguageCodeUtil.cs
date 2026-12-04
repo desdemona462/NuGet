@@ -1,6 +1,6 @@
-﻿using N_m3u8DL_RE.Entity;
+﻿using NuGet.Entity;
 
-namespace N_m3u8DL_RE.Util;
+namespace NuGet.Util;
 
 internal class Language(string extendCode, string code, string desc, string descA)
 {

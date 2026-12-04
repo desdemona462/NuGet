@@ -1,10 +1,10 @@
 using System.Text.Json;
 using System.Globalization;
-using N_m3u8DL_RE.Enum;
-using N_m3u8DL_RE.Util;
-using static N_m3u8DL_RE.Tests.TestSupport.DownloadTestHelper;
+using NuGet.Enum;
+using NuGet.Util;
+using static NuGet.Tests.TestSupport.DownloadTestHelper;
 
-namespace N_m3u8DL_RE.Tests.Util;
+namespace NuGet.Tests.Util;
 
 [Collection("Download console")]
 public class FFmpegConcatTests

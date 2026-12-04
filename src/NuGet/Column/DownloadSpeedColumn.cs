@@ -1,10 +1,10 @@
-﻿using N_m3u8DL_RE.Entity;
+﻿using NuGet.Entity;
 using Spectre.Console;
 using Spectre.Console.Rendering;
 using System.Collections.Concurrent;
-using N_m3u8DL_RE.Common.Util;
+using NuGet.Common.Util;
 
-namespace N_m3u8DL_RE.Column;
+namespace NuGet.Column;
 
 internal sealed class DownloadSpeedColumn : ProgressColumn
 {

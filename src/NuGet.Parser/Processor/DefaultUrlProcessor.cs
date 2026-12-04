@@ -1,9 +1,9 @@
-﻿using N_m3u8DL_RE.Common.Enum;
-using N_m3u8DL_RE.Common.Log;
-using N_m3u8DL_RE.Parser.Config;
+﻿using NuGet.Common.Enum;
+using NuGet.Common.Log;
+using NuGet.Parser.Config;
 using System.Web;
 
-namespace N_m3u8DL_RE.Parser.Processor;
+namespace NuGet.Parser.Processor;
 
 public class DefaultUrlProcessor : UrlProcessor
 {

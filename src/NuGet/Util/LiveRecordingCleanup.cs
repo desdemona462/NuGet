@@ -1,6 +1,6 @@
-using N_m3u8DL_RE.Common.Log;
+using NuGet.Common.Log;
 
-namespace N_m3u8DL_RE.Util;
+namespace NuGet.Util;
 
 internal sealed class LiveRecordingCleanup
 {

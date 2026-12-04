@@ -1,8 +1,8 @@
-﻿using N_m3u8DL_RE.Parser.Config;
-using N_m3u8DL_RE.Common.Entity;
-using N_m3u8DL_RE.Common.Enum;
+﻿using NuGet.Parser.Config;
+using NuGet.Common.Entity;
+using NuGet.Common.Enum;
 
-namespace N_m3u8DL_RE.Parser.Extractor;
+namespace NuGet.Parser.Extractor;
 
 public interface IExtractor
 {

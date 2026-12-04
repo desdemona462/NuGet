@@ -1,4 +1,4 @@
-﻿namespace N_m3u8DL_RE.Common.Enum;
+﻿namespace NuGet.Common.Enum;
 
 public enum MediaType
 {

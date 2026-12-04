@@ -1,10 +1,10 @@
 using System.Globalization;
 using System.Security.Cryptography;
 using System.Text;
-using N_m3u8DL_RE.Common.Entity;
-using N_m3u8DL_RE.Entity;
+using NuGet.Common.Entity;
+using NuGet.Entity;
 
-namespace N_m3u8DL_RE.Downloader;
+namespace NuGet.Downloader;
 
 internal sealed class VodInitCache(string directory)
 {

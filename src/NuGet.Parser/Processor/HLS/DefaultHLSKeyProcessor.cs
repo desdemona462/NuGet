@@ -1,15 +1,15 @@
 ﻿using System.Collections.Concurrent;
 using System.Text;
-using N_m3u8DL_RE.Common.Entity;
-using N_m3u8DL_RE.Common.Enum;
-using N_m3u8DL_RE.Common.Log;
-using N_m3u8DL_RE.Common.Resource;
-using N_m3u8DL_RE.Common.Util;
-using N_m3u8DL_RE.Parser.Config;
-using N_m3u8DL_RE.Parser.Util;
+using NuGet.Common.Entity;
+using NuGet.Common.Enum;
+using NuGet.Common.Log;
+using NuGet.Common.Resource;
+using NuGet.Common.Util;
+using NuGet.Parser.Config;
+using NuGet.Parser.Util;
 using Spectre.Console;
 
-namespace N_m3u8DL_RE.Parser.Processor.HLS;
+namespace NuGet.Parser.Processor.HLS;
 
 public class DefaultHLSKeyProcessor : KeyProcessor
 {

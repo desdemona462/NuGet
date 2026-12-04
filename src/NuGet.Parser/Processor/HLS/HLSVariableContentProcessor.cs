@@ -1,10 +1,10 @@
 using System.Text.RegularExpressions;
-using N_m3u8DL_RE.Common.Enum;
-using N_m3u8DL_RE.Parser.Config;
-using N_m3u8DL_RE.Parser.Constants;
-using N_m3u8DL_RE.Parser.Util;
+using NuGet.Common.Enum;
+using NuGet.Parser.Config;
+using NuGet.Parser.Constants;
+using NuGet.Parser.Util;
 
-namespace N_m3u8DL_RE.Parser.Processor.HLS;
+namespace NuGet.Parser.Processor.HLS;
 
 // 实例属于一次 HLS 提取会话；当前清单 URL 与 master 变量不能放进共享的 ParserConfig。
 internal sealed partial class HLSVariableContentProcessor(Func<string> playlistUrl) : ContentProcessor

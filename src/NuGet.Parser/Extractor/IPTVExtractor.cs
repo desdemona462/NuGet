@@ -1,11 +1,11 @@
 using System.Text.RegularExpressions;
-using N_m3u8DL_RE.Common.Entity;
-using N_m3u8DL_RE.Common.Enum;
-using N_m3u8DL_RE.Common.Resource;
-using N_m3u8DL_RE.Parser.Config;
-using N_m3u8DL_RE.Parser.Util;
+using NuGet.Common.Entity;
+using NuGet.Common.Enum;
+using NuGet.Common.Resource;
+using NuGet.Parser.Config;
+using NuGet.Parser.Util;
 
-namespace N_m3u8DL_RE.Parser.Extractor;
+namespace NuGet.Parser.Extractor;
 
 internal sealed partial class IPTVExtractor(ParserConfig parserConfig) : IExtractor
 {

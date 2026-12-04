@@ -1,10 +1,10 @@
-using N_m3u8DL_RE.DownloadManager;
-using N_m3u8DL_RE.Parser.Config;
-using N_m3u8DL_RE.Parser.Extractor;
-using N_m3u8DL_RE.Tests.TestSupport;
-using N_m3u8DL_RE.Util;
+using NuGet.DownloadManager;
+using NuGet.Parser.Config;
+using NuGet.Parser.Extractor;
+using NuGet.Tests.TestSupport;
+using NuGet.Util;
 
-namespace N_m3u8DL_RE.Tests.Parser.Extractor;
+namespace NuGet.Tests.Parser.Extractor;
 
 public class DASHLivePeriodsTests
 {

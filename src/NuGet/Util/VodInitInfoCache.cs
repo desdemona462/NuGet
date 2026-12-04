@@ -1,8 +1,8 @@
 using System.Security.Cryptography;
-using N_m3u8DL_RE.Common.Log;
-using N_m3u8DL_RE.Entity;
+using NuGet.Common.Log;
+using NuGet.Entity;
 
-namespace N_m3u8DL_RE.Util;
+namespace NuGet.Util;
 
 // 仅在同一轨道的顺序 part 下载期间复用相同内容的 init，不复用各 part 的媒体时钟。
 internal sealed class VodInitInfoCache(string ffmpeg)

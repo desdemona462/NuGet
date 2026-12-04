@@ -1,15 +1,15 @@
 using System.Globalization;
 using System.CommandLine;
 using System.Text.Json;
-using N_m3u8DL_RE.CommandLine;
-using N_m3u8DL_RE.Common.Resource;
-using N_m3u8DL_RE.Common.Log;
-using N_m3u8DL_RE.Entity;
-using N_m3u8DL_RE.Enum;
-using N_m3u8DL_RE.Util;
-using static N_m3u8DL_RE.Tests.TestSupport.DownloadTestHelper;
+using NuGet.CommandLine;
+using NuGet.Common.Resource;
+using NuGet.Common.Log;
+using NuGet.Entity;
+using NuGet.Enum;
+using NuGet.Util;
+using static NuGet.Tests.TestSupport.DownloadTestHelper;
 
-namespace N_m3u8DL_RE.Tests.CommandLine;
+namespace NuGet.Tests.CommandLine;
 
 [Collection("Download console")]
 public sealed class ToolCommandTests : IDisposable

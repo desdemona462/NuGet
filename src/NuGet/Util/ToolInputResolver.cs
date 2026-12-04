@@ -1,9 +1,9 @@
-using N_m3u8DL_RE.Common.Log;
-using N_m3u8DL_RE.Common.Resource;
-using N_m3u8DL_RE.Entity;
-using N_m3u8DL_RE.Enum;
+using NuGet.Common.Log;
+using NuGet.Common.Resource;
+using NuGet.Entity;
+using NuGet.Enum;
 
-namespace N_m3u8DL_RE.Util;
+namespace NuGet.Util;
 
 internal static class ToolInputResolver
 {

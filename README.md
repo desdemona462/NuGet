@@ -1,4 +1,4 @@
-# N_m3u8DL-RE
+# NuGet
 
 [See English version here](README.en.md)
 
@@ -15,10 +15,10 @@
 Arch Linux 可以从 AUR 获取：[n-m3u8dl-re-bin](https://aur.archlinux.org/packages/n-m3u8dl-re-bin)、[n-m3u8dl-re-git](https://aur.archlinux.org/packages/n-m3u8dl-re-git)
 
 ```bash
-# Arch Linux 及其衍生版安装 N_m3u8DL-RE 发行版 (该源非本人维护)
+# Arch Linux 及其衍生版安装 NuGet 发行版 (该源非本人维护)
 yay -Syu n-m3u8dl-re-bin
 
-# Arch Linux 及其衍生版安装 N_m3u8DL-RE 开发版 (该源非本人维护)
+# Arch Linux 及其衍生版安装 NuGet 开发版 (该源非本人维护)
 yay -Syu n-m3u8dl-re-git
 ```
 
@@ -26,13 +26,13 @@ yay -Syu n-m3u8dl-re-git
 
 ## PowerShell 补全
 
-支持 Windows PowerShell 5.1 和 PowerShell 7。补全脚本内嵌在可执行文件中。将 `N_m3u8DL-RE` 加入 `PATH`，然后在 PowerShell 中加载：
+支持 Windows PowerShell 5.1 和 PowerShell 7。补全脚本内嵌在可执行文件中。将 `NuGet` 加入 `PATH`，然后在 PowerShell 中加载：
 
 ```powershell
-N_m3u8DL-RE --generate-completion powershell | Out-String | Invoke-Expression
+NuGet --generate-completion powershell | Out-String | Invoke-Expression
 ```
 
-输入 `N_m3u8DL-RE --sub-` 后按 Tab 可补全参数名；`--sub-format`、`--log-level`、`--ui-language` 等参数可补全可选值，文件和目录使用 PowerShell 的默认路径补全。以 `./N_m3u8DL-RE` 或完整路径调用程序时也可以使用。
+输入 `NuGet --sub-` 后按 Tab 可补全参数名；`--sub-format`、`--log-level`、`--ui-language` 等参数可补全可选值，文件和目录使用 PowerShell 的默认路径补全。以 `./NuGet` 或完整路径调用程序时也可以使用。
 
 加载仅对当前会话有效。如需每次启动时启用，可将上面的命令写入 `$PROFILE`。也可用 `--generate-completion powershell` 单独查看或保存脚本。
 
@@ -41,7 +41,7 @@ N_m3u8DL-RE --generate-completion powershell | Out-String | Invoke-Expression
 使用 `--cookies cookies.txt` 读取浏览器导出的 Netscape 格式 Cookie 文件：
 
 ```text
-N_m3u8DL-RE "https://example.com/video.m3u8" --cookies "cookies.txt"
+NuGet "https://example.com/video.m3u8" --cookies "cookies.txt"
 ```
 
 Cookie 会按请求的域名、路径、HTTPS 条件及有效期匹配，适用于清单、密钥、初始化文件和分片，支持点播及直播。若同时设置 `-H "Cookie: ..."`，则以手动请求头为准。服务器更新的 Cookie 仅保存在内存中，不回写文件。
@@ -50,8 +50,8 @@ Cookie 会按请求的域名、路径、HTTPS 条件及有效期匹配，适用�
 
 常用选项可以保存到 UTF-8 文本配置文件中，程序启动时自动读取：
 
-- Linux / macOS：`~/.config/N_m3u8DL-RE/config.conf`；若设置了绝对路径的 `XDG_CONFIG_HOME`，则使用 `$XDG_CONFIG_HOME/N_m3u8DL-RE/config.conf`。
-- Windows：`%APPDATA%\N_m3u8DL-RE\config.conf`。
+- Linux / macOS：`~/.config/NuGet/config.conf`；若设置了绝对路径的 `XDG_CONFIG_HOME`，则使用 `$XDG_CONFIG_HOME/NuGet/config.conf`。
+- Windows：`%APPDATA%\NuGet\config.conf`。
 
 程序不会自动创建配置文件，默认文件不存在时使用内置默认值。配置沿用命令行参数语法，支持以 `#` 开头的注释行；包含空格的参数值使用双引号：
 
@@ -67,9 +67,9 @@ Cookie 会按请求的域名、路径、HTTPS 条件及有效期匹配，适用�
 优先级为 **命令行 > 配置文件 > 内置默认值**。同一选项按短名和长名识别，单值选项由命令行替换配置值，被替换的值不再进行下载参数转换或文件读取。`--key`、`--ad-keyword`、`--mux-import` 等可重复选项按配置在前、命令行在后的顺序合并。`-H` / `--header` 按请求头名称合并，名称不区分大小写；不同名称保留，同名以命令行为准。布尔选项可用 `false` 关闭，例如 `--no-log false`。配置中的 HTTP 超时也视为手动指定，会关闭直播的自动超时调整。
 
 ```text
-N_m3u8DL-RE "https://example.com/video.m3u8" --thread-count 8
-N_m3u8DL-RE "https://example.com/video.m3u8" --config "custom.conf"
-N_m3u8DL-RE "https://example.com/video.m3u8" --no-config
+NuGet "https://example.com/video.m3u8" --thread-count 8
+NuGet "https://example.com/video.m3u8" --config "custom.conf"
+NuGet "https://example.com/video.m3u8" --no-config
 ```
 
 `--config FILE` 只读取指定文件，替代默认配置；文件不存在或内容无效时报错。`--no-config` 不读取配置文件，不能与 `--config` 同时使用。配置只允许保存下载选项，不允许保存下载地址、配置加载选项或帮助、版本、补全操作。相对路径按当前工作目录解析，程序目录和当前目录不会被自动搜索。
@@ -82,11 +82,11 @@ Docker 部署建议将配置只读挂载到 `/config/config.conf`，并传入 `-
 
 ```text
 # 交互选择 HTTP TS 直播频道，录制 3 分钟
-N_m3u8DL-RE channels.m3u --live-record-limit 00:03:00
+NuGet channels.m3u --live-record-limit 00:03:00
 
 # 按频道名称筛选；for=all 可同时录制多个匹配频道，分别保存
-N_m3u8DL-RE channels.m3u -sv "name=^Channel A$:for=best" --live-record-limit 00:03:00
-N_m3u8DL-RE channels.m3u -sv "name=^Channel:for=all" --live-record-limit 00:03:00
+NuGet channels.m3u -sv "name=^Channel A$:for=best" --live-record-limit 00:03:00
+NuGet channels.m3u -sv "name=^Channel:for=all" --live-record-limit 00:03:00
 ```
 
 ## 工具命令
@@ -108,42 +108,42 @@ N_m3u8DL-RE channels.m3u -sv "name=^Channel:for=all" --live-record-limit 00:03:0
 
 ```text
 # 字节拼接，无需 FFmpeg
-N_m3u8DL-RE concat -i 1.ts -i 2.ts -o combined.ts
+NuGet concat -i 1.ts -i 2.ts -o combined.ts
 
 # 显式筛选文件，按文件名自然排序；-i 目录也支持 --pattern
 # --input-dir 不能与 -i 混用
-N_m3u8DL-RE concat --input-dir segments --pattern "*.ts" -o combined.ts
+NuGet concat --input-dir segments --pattern "*.ts" -o combined.ts
 
 # 自动识别目录内的 MP4 等媒体文件并按顺序合并，无需手动选择输入模式
-N_m3u8DL-RE merge -i clips -o merged.mp4
+NuGet merge -i clips -o merged.mp4
 # 只选 MP4，并预览输入顺序和合并模式
-N_m3u8DL-RE merge --input-dir clips --pattern "*.mp4" -o merged.mp4 --dry-run
+NuGet merge --input-dir clips --pattern "*.mp4" -o merged.mp4 --dry-run
 
 # 混流视频、音频和字幕
 # 默认自动调整字幕时间轴，原文件不变；添加 --auto-subtitle-fix false 可关闭
-N_m3u8DL-RE mux -i video.mp4 -i audio.m4a -i subtitle.srt -o output.mp4
+NuGet mux -i video.mp4 -i audio.m4a -i subtitle.srt -o output.mp4
 # 也可自动发现普通目录内的媒体和字幕，每个文件作为独立输入
-N_m3u8DL-RE mux --input-dir tracks -o output.mkv
+NuGet mux --input-dir tracks -o output.mkv
 
 # 单段点播或直播录制的分片未合并时，直接从任务目录合并各轨道并混流；原分片保留
-N_m3u8DL-RE mux -i index_2026-10-10_23-56-12 -o recording.mkv
+NuGet mux -i index_2026-10-10_23-56-12 -o recording.mkv
 
 # 也可指定各轨道目录，并设置语言或标题
-N_m3u8DL-RE mux -i video_segments -i "path=audio_segments:lang=eng:name=English" -i "path=subtitle_segments:lang=chi:name=中文" -o recording.mkv
+NuGet mux -i video_segments -i "path=audio_segments:lang=eng:name=English" -i "path=subtitle_segments:lang=chi:name=中文" -o recording.mkv
 
 # 单独合并一条轨道（自动选择对应 init 和已解密分片）
-N_m3u8DL-RE merge -i video_segments -o video.mp4
+NuGet merge -i video_segments -o video.mp4
 # 二进制合并也支持未解密分片，供后续解密或其他处理
-N_m3u8DL-RE concat -i video_segments -o video.mp4
+NuGet concat -i video_segments -o video.mp4
 
 # 设置轨道语言（lang）、轨道标题（name）和影片标题（--title）
 # --mux-import 可追加外部音轨或字幕；lang、name 均可省略
-N_m3u8DL-RE mux -i video.mp4 -i "path=audio.m4a:lang=eng:name=English" --mux-import "path=subtitle.srt:lang=zh-Hans:name=简体中文" --title "影片标题" -o output.mkv
+NuGet mux -i video.mp4 -i "path=audio.m4a:lang=eng:name=English" --mux-import "path=subtitle.srt:lang=zh-Hans:name=简体中文" --title "影片标题" -o output.mkv
 # 复合参数值内的冒号需写为 \:，例如 path=C\:\media\audio.m4a:lang=eng
 
 # 检查工具版本和系统环境
-N_m3u8DL-RE doctor
-N_m3u8DL-RE doctor --json > doctor.json
+NuGet doctor
+NuGet doctor --json > doctor.json
 ```
 
 ## 命令行参数
@@ -152,10 +152,10 @@ N_m3u8DL-RE doctor --json > doctor.json
 
 ```
 Description:
-  N_m3u8DL-RE 0.6.0 20261012
+  NuGet 0.6.0 20261012
 
 Usage:
-  N_m3u8DL-RE <input> [options]
+  NuGet <input> [options]
 
 Arguments:
   <input>  链接或文件
@@ -457,10 +457,10 @@ More Help:
 
 ```bash
 # 回看一小时前开始的节目，下载 30 分钟并混流为 MKV
-N_m3u8DL-RE "URL" --live-catchup "01:00:00" --live-record-limit "00:30:00" --live-real-time-merge -M mkv
+NuGet "URL" --live-catchup "01:00:00" --live-record-limit "00:30:00" --live-real-time-merge -M mkv
 
 # 按节目日期时间回看；未指定时区时使用本地时区
-N_m3u8DL-RE "URL" --live-catchup "2026-10-10T21:00:00+08:00" --live-record-limit "00:30:00" --live-real-time-merge -M mkv
+NuGet "URL" --live-catchup "2026-10-10T21:00:00+08:00" --live-record-limit "00:30:00" --live-real-time-merge -M mkv
 
 # 需要清单提供可靠的时间信息，且起点仍在服务端回看窗口内。
 # 按完整分片下载，边界可能略有偏差；未设置录制时长时继续录制直到停止。

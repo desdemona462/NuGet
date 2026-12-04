@@ -1,9 +1,9 @@
 using System.Text;
 using System.Text.RegularExpressions;
-using N_m3u8DL_RE.Common.Resource;
-using N_m3u8DL_RE.Parser.Constants;
+using NuGet.Common.Resource;
+using NuGet.Parser.Constants;
 
-namespace N_m3u8DL_RE.Parser.Util;
+namespace NuGet.Parser.Util;
 
 internal static partial class HLSVariableSubstitution
 {

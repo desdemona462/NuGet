@@ -1,9 +1,9 @@
-﻿using N_m3u8DL_RE.Common.Enum;
-using N_m3u8DL_RE.Parser.Config;
-using N_m3u8DL_RE.Parser.Constants;
+﻿using NuGet.Common.Enum;
+using NuGet.Parser.Config;
+using NuGet.Parser.Constants;
 using System.Text.RegularExpressions;
 
-namespace N_m3u8DL_RE.Parser.Processor.HLS;
+namespace NuGet.Parser.Processor.HLS;
 
 public partial class DefaultHLSContentProcessor : ContentProcessor
 {

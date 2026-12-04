@@ -1,7 +1,7 @@
 using System.Diagnostics;
 using System.Text;
 
-namespace N_m3u8DL_RE.Util;
+namespace NuGet.Util;
 
 internal static class ProcessUtil
 {

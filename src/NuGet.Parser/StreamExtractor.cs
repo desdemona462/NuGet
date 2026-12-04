@@ -1,14 +1,14 @@
 ﻿using System.Diagnostics.CodeAnalysis;
-using N_m3u8DL_RE.Parser.Config;
-using N_m3u8DL_RE.Common.Entity;
-using N_m3u8DL_RE.Common.Log;
-using N_m3u8DL_RE.Common.Resource;
-using N_m3u8DL_RE.Parser.Constants;
-using N_m3u8DL_RE.Parser.Extractor;
-using N_m3u8DL_RE.Common.Util;
-using N_m3u8DL_RE.Common.Enum;
+using NuGet.Parser.Config;
+using NuGet.Common.Entity;
+using NuGet.Common.Log;
+using NuGet.Common.Resource;
+using NuGet.Parser.Constants;
+using NuGet.Parser.Extractor;
+using NuGet.Common.Util;
+using NuGet.Common.Enum;
 
-namespace N_m3u8DL_RE.Parser;
+namespace NuGet.Parser;
 
 public class StreamExtractor : IDisposable
 {

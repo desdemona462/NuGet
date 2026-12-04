@@ -1,11 +1,11 @@
 using System.Collections.Concurrent;
-using N_m3u8DL_RE.Column;
-using N_m3u8DL_RE.Common.Util;
-using N_m3u8DL_RE.Entity;
+using NuGet.Column;
+using NuGet.Common.Util;
+using NuGet.Entity;
 using Spectre.Console;
 using Spectre.Console.Rendering;
 
-namespace N_m3u8DL_RE.Tests.Column;
+namespace NuGet.Tests.Column;
 
 public class ProgressSampleTests
 {

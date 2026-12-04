@@ -1,9 +1,9 @@
-using N_m3u8DL_RE.Parser.Config;
-using N_m3u8DL_RE.Parser.Extractor;
-using N_m3u8DL_RE.Common.Entity;
-using N_m3u8DL_RE.Util;
+using NuGet.Parser.Config;
+using NuGet.Parser.Extractor;
+using NuGet.Common.Entity;
+using NuGet.Util;
 
-namespace N_m3u8DL_RE.Tests.Parser.Extractor;
+namespace NuGet.Tests.Parser.Extractor;
 
 public class HLSMultiMapTests
 {

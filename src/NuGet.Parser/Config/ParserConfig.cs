@@ -1,9 +1,9 @@
-using N_m3u8DL_RE.Common.Enum;
-using N_m3u8DL_RE.Parser.Processor;
-using N_m3u8DL_RE.Parser.Processor.DASH;
-using N_m3u8DL_RE.Parser.Processor.HLS;
+using NuGet.Common.Enum;
+using NuGet.Parser.Processor;
+using NuGet.Parser.Processor.DASH;
+using NuGet.Parser.Processor.HLS;
 
-namespace N_m3u8DL_RE.Parser.Config;
+namespace NuGet.Parser.Config;
 
 public class ParserConfig
 {

@@ -2,9 +2,9 @@ using System.Net;
 using System.Net.NetworkInformation;
 using System.Net.Sockets;
 using System.Text;
-using N_m3u8DL_RE.Common.Resource;
+using NuGet.Common.Resource;
 
-namespace N_m3u8DL_RE.Common.Util;
+namespace NuGet.Common.Util;
 
 internal sealed class NetworkInterfaceBinding
 {

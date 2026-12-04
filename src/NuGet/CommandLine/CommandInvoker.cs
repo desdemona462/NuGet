@@ -1,10 +1,10 @@
-using N_m3u8DL_RE.Common.Enum;
-using N_m3u8DL_RE.Common.Log;
-using N_m3u8DL_RE.Common.Resource;
-using N_m3u8DL_RE.Common.Util;
-using N_m3u8DL_RE.Entity;
-using N_m3u8DL_RE.Enum;
-using N_m3u8DL_RE.Util;
+using NuGet.Common.Enum;
+using NuGet.Common.Log;
+using NuGet.Common.Resource;
+using NuGet.Common.Util;
+using NuGet.Entity;
+using NuGet.Enum;
+using NuGet.Util;
 using System.CommandLine;
 using System.CommandLine.Help;
 using System.CommandLine.Invocation;
@@ -14,7 +14,7 @@ using System.Net;
 using System.Reflection;
 using System.Text.RegularExpressions;
 
-namespace N_m3u8DL_RE.CommandLine;
+namespace NuGet.CommandLine;
 
 internal static partial class CommandInvoker
 {
@@ -25,7 +25,7 @@ internal static partial class CommandInvoker
         .InformationalVersion.Split('+', 2)[0] ?? AppAssembly.GetName().Version?.ToString(3) ?? "unknown";
     private static readonly string AppBuildDate = AppAssembly.GetCustomAttributes<AssemblyMetadataAttribute>()
         .FirstOrDefault(attribute => attribute.Key == "BuildDate")?.Value ?? "unknown";
-    public static readonly string VERSION_INFO = $"N_m3u8DL-RE {AppVersion} {AppBuildDate}";
+    public static readonly string VERSION_INFO = $"NuGet {AppVersion} {AppBuildDate}";
 
     [GeneratedRegex("((best|worst)\\d*|all)")]
     private static partial Regex ForStrRegex();

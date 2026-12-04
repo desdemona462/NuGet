@@ -1,13 +1,13 @@
 using System.Buffers.Binary;
-using N_m3u8DL_RE.Config;
-using N_m3u8DL_RE.DownloadManager;
-using N_m3u8DL_RE.Enum;
-using N_m3u8DL_RE.Parser;
-using N_m3u8DL_RE.Parser.Config;
-using N_m3u8DL_RE.Util;
-using static N_m3u8DL_RE.Tests.TestSupport.DownloadTestHelper;
+using NuGet.Config;
+using NuGet.DownloadManager;
+using NuGet.Enum;
+using NuGet.Parser;
+using NuGet.Parser.Config;
+using NuGet.Util;
+using static NuGet.Tests.TestSupport.DownloadTestHelper;
 
-namespace N_m3u8DL_RE.Tests.Util;
+namespace NuGet.Tests.Util;
 
 [Collection("Download console")]
 public class ShakaDecryptTests

@@ -1,6 +1,6 @@
-﻿using N_m3u8DL_RE.CommandLine;
+﻿using NuGet.CommandLine;
 
-namespace N_m3u8DL_RE.Config;
+namespace NuGet.Config;
 
 internal class DownloaderConfig
 {

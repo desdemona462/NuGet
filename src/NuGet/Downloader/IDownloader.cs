@@ -1,7 +1,7 @@
-﻿using N_m3u8DL_RE.Common.Entity;
-using N_m3u8DL_RE.Entity;
+﻿using NuGet.Common.Entity;
+using NuGet.Entity;
 
-namespace N_m3u8DL_RE.Downloader;
+namespace NuGet.Downloader;
 
 internal interface IDownloader
 {

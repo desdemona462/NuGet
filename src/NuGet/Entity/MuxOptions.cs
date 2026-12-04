@@ -1,6 +1,6 @@
-﻿using N_m3u8DL_RE.Enum;
+﻿using NuGet.Enum;
 
-namespace N_m3u8DL_RE.Entity;
+namespace NuGet.Entity;
 
 internal class MuxOptions
 {

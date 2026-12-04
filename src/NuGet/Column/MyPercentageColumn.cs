@@ -1,7 +1,7 @@
 ﻿using Spectre.Console.Rendering;
 using Spectre.Console;
 
-namespace N_m3u8DL_RE.Column;
+namespace NuGet.Column;
 
 internal class MyPercentageColumn : ProgressColumn
 {

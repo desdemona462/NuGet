@@ -1,6 +1,6 @@
-using N_m3u8DL_RE.Common.Resource;
+using NuGet.Common.Resource;
 
-namespace N_m3u8DL_RE.Util;
+namespace NuGet.Util;
 
 public static class CultureUtil
 {

@@ -2,13 +2,13 @@ using System.Collections.Concurrent;
 using System.Net;
 using System.Net.Sockets;
 using System.Text;
-using N_m3u8DL_RE.CommandLine;
-using N_m3u8DL_RE.Common.Entity;
-using N_m3u8DL_RE.Config;
-using N_m3u8DL_RE.Downloader;
-using N_m3u8DL_RE.Entity;
+using NuGet.CommandLine;
+using NuGet.Common.Entity;
+using NuGet.Config;
+using NuGet.Downloader;
+using NuGet.Entity;
 
-namespace N_m3u8DL_RE.Tests.DownloadManager;
+namespace NuGet.Tests.DownloadManager;
 
 public class DashSingleFileDownloadTests
 {

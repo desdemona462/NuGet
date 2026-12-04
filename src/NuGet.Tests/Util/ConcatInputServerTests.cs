@@ -1,9 +1,9 @@
 using System.Net;
 using System.Net.Sockets;
 using System.Text;
-using N_m3u8DL_RE.Util;
+using NuGet.Util;
 
-namespace N_m3u8DL_RE.Tests.Util;
+namespace NuGet.Tests.Util;
 
 public class ConcatInputServerTests : IDisposable
 {

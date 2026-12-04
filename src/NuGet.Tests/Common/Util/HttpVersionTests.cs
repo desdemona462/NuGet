@@ -10,14 +10,14 @@ using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Server.Kestrel.Core;
 using Microsoft.Extensions.Logging;
-using N_m3u8DL_RE.CommandLine;
-using N_m3u8DL_RE.Common.Entity;
-using N_m3u8DL_RE.Common.Util;
-using N_m3u8DL_RE.DownloadManager;
-using N_m3u8DL_RE.Entity;
-using N_m3u8DL_RE.Util;
+using NuGet.CommandLine;
+using NuGet.Common.Entity;
+using NuGet.Common.Util;
+using NuGet.DownloadManager;
+using NuGet.Entity;
+using NuGet.Util;
 
-namespace N_m3u8DL_RE.Tests.Common.Util;
+namespace NuGet.Tests.Common.Util;
 
 [Collection("Download console")]
 public class HttpVersionTests

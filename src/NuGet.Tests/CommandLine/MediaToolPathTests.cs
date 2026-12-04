@@ -1,7 +1,7 @@
-using N_m3u8DL_RE.CommandLine;
-using N_m3u8DL_RE.Enum;
+using NuGet.CommandLine;
+using NuGet.Enum;
 
-namespace N_m3u8DL_RE.Tests.CommandLine;
+namespace NuGet.Tests.CommandLine;
 
 public class MediaToolPathTests
 {

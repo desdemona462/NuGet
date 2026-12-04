@@ -1,4 +1,4 @@
-﻿using N_m3u8DL_RE.Common.Util;
+﻿using NuGet.Common.Util;
 
 namespace Mp4SubtitleParser
 {

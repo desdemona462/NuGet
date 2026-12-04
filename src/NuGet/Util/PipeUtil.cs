@@ -1,11 +1,11 @@
-﻿using N_m3u8DL_RE.Common.Log;
+﻿using NuGet.Common.Log;
 using Spectre.Console;
 using System.Diagnostics;
 using System.IO.Pipes;
 using System.Text;
-using N_m3u8DL_RE.Config;
+using NuGet.Config;
 
-namespace N_m3u8DL_RE.Util;
+namespace NuGet.Util;
 
 internal static class PipeUtil
 {

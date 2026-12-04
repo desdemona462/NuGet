@@ -1,4 +1,4 @@
-# N_m3u8DL-RE [EN]
+# NuGet [EN]
 
 Cross-platform DASH/HLS/MSS download tool. Supports on-demand and live streaming (DASH/HLS).
 
@@ -13,10 +13,10 @@ The built-in terminal in older versions of Windows may not support this program.
 Arch Linux users can install from AUR: [n-m3u8dl-re-bin](https://aur.archlinux.org/packages/n-m3u8dl-re-bin), [n-m3u8dl-re-git](https://aur.archlinux.org/packages/n-m3u8dl-re-git)
 
 ```bash
-# Install N_m3u8DL-RE release version on Arch Linux and its derivatives (not maintained by the author)
+# Install NuGet release version on Arch Linux and its derivatives (not maintained by the author)
 yay -Syu n-m3u8dl-re-bin
 
-# Install N_m3u8DL-RE development version on Arch Linux and its derivatives (not maintained by the author)
+# Install NuGet development version on Arch Linux and its derivatives (not maintained by the author)
 yay -Syu n-m3u8dl-re-git
 ```
 
@@ -24,13 +24,13 @@ yay -Syu n-m3u8dl-re-git
 
 ## PowerShell completion
 
-Supports Windows PowerShell 5.1 and PowerShell 7. The completion script is embedded in the executable. Add `N_m3u8DL-RE` to `PATH`, then load it in PowerShell:
+Supports Windows PowerShell 5.1 and PowerShell 7. The completion script is embedded in the executable. Add `NuGet` to `PATH`, then load it in PowerShell:
 
 ```powershell
-N_m3u8DL-RE --generate-completion powershell | Out-String | Invoke-Expression
+NuGet --generate-completion powershell | Out-String | Invoke-Expression
 ```
 
-Type `N_m3u8DL-RE --sub-` and press Tab to complete option names. Options such as `--sub-format`, `--log-level` and `--ui-language` also complete their accepted values. Files and directories use PowerShell's default path completion. Calling the executable with `./N_m3u8DL-RE` or its full path also works.
+Type `NuGet --sub-` and press Tab to complete option names. Options such as `--sub-format`, `--log-level` and `--ui-language` also complete their accepted values. Files and directories use PowerShell's default path completion. Calling the executable with `./NuGet` or its full path also works.
 
 Loading applies to the current session. To enable completion on startup, add the command above to `$PROFILE`. Use `--generate-completion powershell` on its own to view or save the script.
 
@@ -39,7 +39,7 @@ Loading applies to the current session. To enable completion on startup, add the
 Use `--cookies cookies.txt` to load a browser export in Netscape cookie format:
 
 ```text
-N_m3u8DL-RE "https://example.com/video.m3u8" --cookies "cookies.txt"
+NuGet "https://example.com/video.m3u8" --cookies "cookies.txt"
 ```
 
 Cookies are matched by domain, path, HTTPS requirement and expiration for manifests, keys, initialization files and segments, including VOD and live streams. A custom `-H "Cookie: ..."` header takes precedence. Server cookie updates are kept in memory and are not written back to the file.
@@ -48,8 +48,8 @@ Cookies are matched by domain, path, HTTPS requirement and expiration for manife
 
 Save common options in a UTF-8 text file. The program automatically reads:
 
-- Linux / macOS: `~/.config/N_m3u8DL-RE/config.conf`, or `$XDG_CONFIG_HOME/N_m3u8DL-RE/config.conf` when `XDG_CONFIG_HOME` is an absolute path.
-- Windows: `%APPDATA%\N_m3u8DL-RE\config.conf`.
+- Linux / macOS: `~/.config/NuGet/config.conf`, or `$XDG_CONFIG_HOME/NuGet/config.conf` when `XDG_CONFIG_HOME` is an absolute path.
+- Windows: `%APPDATA%\NuGet\config.conf`.
 
 The program does not create this file automatically. A missing default file uses the built-in defaults. Configuration files use command-line argument syntax, support comment lines starting with `#`, and accept double-quoted values containing spaces:
 
@@ -65,9 +65,9 @@ The program does not create this file automatically. A missing default file uses
 Precedence is **command line > configuration file > built-in defaults**. Short and long aliases identify the same option. Command-line values replace configured values for single-value options; replaced values are not converted or read by download option parsers. Repeatable options such as `--key`, `--ad-keyword` and `--mux-import` are combined with configuration values first and command-line values last. `-H` / `--header` values are merged by case-insensitive header name: distinct headers are retained, and command-line values override configured headers with the same name. Use `false` to disable a configured boolean, for example `--no-log false`. A configured HTTP timeout counts as an explicit timeout and disables automatic live timeout adjustment.
 
 ```text
-N_m3u8DL-RE "https://example.com/video.m3u8" --thread-count 8
-N_m3u8DL-RE "https://example.com/video.m3u8" --config "custom.conf"
-N_m3u8DL-RE "https://example.com/video.m3u8" --no-config
+NuGet "https://example.com/video.m3u8" --thread-count 8
+NuGet "https://example.com/video.m3u8" --config "custom.conf"
+NuGet "https://example.com/video.m3u8" --no-config
 ```
 
 `--config FILE` loads only the specified file instead of the default configuration; missing or invalid files are errors. `--no-config` disables configuration loading and cannot be combined with `--config`. Configuration files may contain download options only, not input URLs, configuration-loading options, help, version or completion actions. Relative paths use the current working directory. The executable directory and working directory are not searched automatically.
@@ -80,11 +80,11 @@ For Docker, mount the file read-only at `/config/config.conf` and pass `--config
 
 ```text
 # Select HTTP TS live channels interactively and record for 3 minutes
-N_m3u8DL-RE channels.m3u --live-record-limit 00:03:00
+NuGet channels.m3u --live-record-limit 00:03:00
 
 # Select by channel name; for=all records all matching channels in separate files
-N_m3u8DL-RE channels.m3u -sv "name=^Channel A$:for=best" --live-record-limit 00:03:00
-N_m3u8DL-RE channels.m3u -sv "name=^Channel:for=all" --live-record-limit 00:03:00
+NuGet channels.m3u -sv "name=^Channel A$:for=best" --live-record-limit 00:03:00
+NuGet channels.m3u -sv "name=^Channel:for=all" --live-record-limit 00:03:00
 ```
 
 ## Utility commands
@@ -106,42 +106,42 @@ All three file tools accept `-i FILE`, `-i DIR`, or `--input-dir DIR`. Repeat `-
 
 ```text
 # Concatenate file bytes without FFmpeg
-N_m3u8DL-RE concat -i 1.ts -i 2.ts -o combined.ts
+NuGet concat -i 1.ts -i 2.ts -o combined.ts
 
 # Select files explicitly in natural filename order; --pattern also works with -i DIR
 # --input-dir cannot be combined with -i
-N_m3u8DL-RE concat --input-dir segments --pattern "*.ts" -o combined.ts
+NuGet concat --input-dir segments --pattern "*.ts" -o combined.ts
 
 # Discover and merge MP4 or other media files in sequence, selecting the input mode automatically
-N_m3u8DL-RE merge -i clips -o merged.mp4
+NuGet merge -i clips -o merged.mp4
 # Select only MP4 files and preview their order and merge mode
-N_m3u8DL-RE merge --input-dir clips --pattern "*.mp4" -o merged.mp4 --dry-run
+NuGet merge --input-dir clips --pattern "*.mp4" -o merged.mp4 --dry-run
 
 # Mux video, audio and subtitles
 # Subtitle timing is adjusted automatically, preserving source files; disable with --auto-subtitle-fix false
-N_m3u8DL-RE mux -i video.mp4 -i audio.m4a -i subtitle.srt -o output.mp4
+NuGet mux -i video.mp4 -i audio.m4a -i subtitle.srt -o output.mp4
 # Discover media and subtitles in an ordinary directory, treating each file as a separate input
-N_m3u8DL-RE mux --input-dir tracks -o output.mkv
+NuGet mux --input-dir tracks -o output.mkv
 
 # Merge tracks and mux a single-part VOD download or live recording; original segments are preserved
-N_m3u8DL-RE mux -i index_2026-10-10_23-56-12 -o recording.mkv
+NuGet mux -i index_2026-10-10_23-56-12 -o recording.mkv
 
 # Track directories also accept language and title metadata
-N_m3u8DL-RE mux -i video_segments -i "path=audio_segments:lang=eng:name=English" -i "path=subtitle_segments:lang=chi:name=Chinese" -o recording.mkv
+NuGet mux -i video_segments -i "path=audio_segments:lang=eng:name=English" -i "path=subtitle_segments:lang=chi:name=Chinese" -o recording.mkv
 
 # Merge one track (automatically selecting matching init and decrypted segments)
-N_m3u8DL-RE merge -i video_segments -o video.mp4
+NuGet merge -i video_segments -o video.mp4
 # Binary concatenation also supports encrypted segments for later decryption or processing
-N_m3u8DL-RE concat -i video_segments -o video.mp4
+NuGet concat -i video_segments -o video.mp4
 
 # Set track language (lang), track title (name) and movie title (--title)
 # --mux-import appends external audio or subtitles; lang and name are optional
-N_m3u8DL-RE mux -i video.mp4 -i "path=audio.m4a:lang=eng:name=English" --mux-import "path=subtitle.srt:lang=zh-Hans:name=Simplified Chinese" --title "Movie Title" -o output.mkv
+NuGet mux -i video.mp4 -i "path=audio.m4a:lang=eng:name=English" --mux-import "path=subtitle.srt:lang=zh-Hans:name=Simplified Chinese" --title "Movie Title" -o output.mkv
 # Escape colons within compound values as \:, e.g. path=C\:\media\audio.m4a:lang=eng
 
 # Check tool versions and system environment
-N_m3u8DL-RE doctor
-N_m3u8DL-RE doctor --json > doctor.json
+NuGet doctor
+NuGet doctor --json > doctor.json
 ```
 
 ## Command line parameters
@@ -150,10 +150,10 @@ Long automatic names, custom save names and expanded filename patterns are short
 
 ```
 Description:
-  N_m3u8DL-RE 0.6.0 20261012
+  NuGet 0.6.0 20261012
 
 Usage:
-  N_m3u8DL-RE <input> [options]
+  NuGet <input> [options]
 
 Arguments:
   <input>  Input Url or File
@@ -455,10 +455,10 @@ The existing `--use-ffmpeg-concat-demuxer` remains supported. Command-line choic
 
 ```bash
 # Start one hour ago, download 30 minutes and mux to MKV
-N_m3u8DL-RE "URL" --live-catchup "01:00:00" --live-record-limit "00:30:00" --live-real-time-merge -M mkv
+NuGet "URL" --live-catchup "01:00:00" --live-record-limit "00:30:00" --live-real-time-merge -M mkv
 
 # Start at a specific date/time; uses the local timezone when none is specified
-N_m3u8DL-RE "URL" --live-catchup "2026-10-10T21:00:00+08:00" --live-record-limit "00:30:00" --live-real-time-merge -M mkv
+NuGet "URL" --live-catchup "2026-10-10T21:00:00+08:00" --live-record-limit "00:30:00" --live-real-time-merge -M mkv
 
 # Requires reliable manifest timing and a start within the server's catch-up window.
 # Downloads whole segments, so boundaries may differ slightly; without a recording limit, continues until stopped.

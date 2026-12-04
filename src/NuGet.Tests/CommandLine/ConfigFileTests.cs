@@ -4,9 +4,9 @@ using System.Diagnostics;
 using System.Globalization;
 using System.Reflection;
 using System.Text;
-using N_m3u8DL_RE.CommandLine;
+using NuGet.CommandLine;
 
-namespace N_m3u8DL_RE.Tests.CommandLine;
+namespace NuGet.Tests.CommandLine;
 
 [Collection("Download console")]
 public class ConfigFileTests : IDisposable
@@ -17,13 +17,13 @@ public class ConfigFileTests : IDisposable
     [Fact]
     public void DefaultPathsUseUserDirectories()
     {
-        Assert.Equal(Path.Combine(directory, ".config", "N_m3u8DL-RE", "config.conf"),
+        Assert.Equal(Path.Combine(directory, ".config", "NuGet", "config.conf"),
             ConfigFile.GetDefaultPath(false, directory, "unused", null));
-        Assert.Equal(Path.Combine(directory, ".config", "N_m3u8DL-RE", "config.conf"),
+        Assert.Equal(Path.Combine(directory, ".config", "NuGet", "config.conf"),
             ConfigFile.GetDefaultPath(false, directory, "unused", "relative-xdg"));
-        Assert.Equal(Path.Combine(directory, "N_m3u8DL-RE", "config.conf"),
+        Assert.Equal(Path.Combine(directory, "NuGet", "config.conf"),
             ConfigFile.GetDefaultPath(false, "unused", "unused", directory));
-        Assert.Equal(Path.Combine(directory, "N_m3u8DL-RE", "config.conf"),
+        Assert.Equal(Path.Combine(directory, "NuGet", "config.conf"),
             ConfigFile.GetDefaultPath(true, "unused", directory, "ignored"));
         Assert.Empty(ConfigFile.GetDefaultPath(false, "", "unused", null));
         Assert.Empty(ConfigFile.GetDefaultPath(true, "unused", "", null));
@@ -319,7 +319,7 @@ public class ConfigFileTests : IDisposable
 
     [Theory]
     [InlineData("--generate-completion", "powershell")]
-    [InlineData("[suggest:10]", "N_m3u8DL-RE --config")]
+    [InlineData("[suggest:10]", "NuGet --config")]
     public void CompletionIgnoresConfiguration(string operation, string value)
     {
         File.WriteAllText(ConfigPath, "@missing.conf");
@@ -345,7 +345,7 @@ public class ConfigFileTests : IDisposable
         };
         if (useDefaultPath)
         {
-            var defaultDirectory = Directory.CreateDirectory(Path.Combine(directory, "N_m3u8DL-RE")).FullName;
+            var defaultDirectory = Directory.CreateDirectory(Path.Combine(directory, "NuGet")).FullName;
             File.Copy(ConfigPath, Path.Combine(defaultDirectory, "config.conf"));
             // 仅设置子进程环境，避免测试污染其它用例或用户真实配置。
             start.Environment["XDG_CONFIG_HOME"] = directory;

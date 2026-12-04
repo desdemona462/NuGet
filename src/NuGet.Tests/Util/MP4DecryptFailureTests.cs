@@ -1,8 +1,8 @@
 using System.ComponentModel;
-using N_m3u8DL_RE.Enum;
-using N_m3u8DL_RE.Util;
+using NuGet.Enum;
+using NuGet.Util;
 
-namespace N_m3u8DL_RE.Tests.Util;
+namespace NuGet.Tests.Util;
 
 public class MP4DecryptFailureTests
 {

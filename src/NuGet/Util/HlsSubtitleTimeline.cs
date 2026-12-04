@@ -1,9 +1,9 @@
-using N_m3u8DL_RE.Common.Resource;
+using NuGet.Common.Resource;
 using System.Globalization;
 using System.Text.RegularExpressions;
-using N_m3u8DL_RE.Common.Entity;
+using NuGet.Common.Entity;
 
-namespace N_m3u8DL_RE.Util;
+namespace NuGet.Util;
 
 internal static partial class HlsSubtitleTimeline
 {

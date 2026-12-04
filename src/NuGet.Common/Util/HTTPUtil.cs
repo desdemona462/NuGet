@@ -2,11 +2,11 @@
 using System.Net.Http.Headers;
 using System.Net.Security;
 using System.Text;
-using N_m3u8DL_RE.Common.Log;
-using N_m3u8DL_RE.Common.Resource;
-using N_m3u8DL_RE.Common.Entity;
+using NuGet.Common.Log;
+using NuGet.Common.Resource;
+using NuGet.Common.Entity;
 
-namespace N_m3u8DL_RE.Common.Util;
+namespace NuGet.Common.Util;
 
 public static class HTTPUtil
 {

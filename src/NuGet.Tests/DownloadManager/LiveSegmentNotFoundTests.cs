@@ -1,7 +1,7 @@
-using N_m3u8DL_RE.Common.Entity;
-using N_m3u8DL_RE.DownloadManager;
+using NuGet.Common.Entity;
+using NuGet.DownloadManager;
 
-namespace N_m3u8DL_RE.Tests.DownloadManager;
+namespace NuGet.Tests.DownloadManager;
 
 public class LiveSegmentNotFoundTests
 {

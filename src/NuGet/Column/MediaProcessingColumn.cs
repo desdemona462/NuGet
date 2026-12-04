@@ -1,9 +1,9 @@
-using N_m3u8DL_RE.Common.Util;
-using N_m3u8DL_RE.Util;
+using NuGet.Common.Util;
+using NuGet.Util;
 using Spectre.Console;
 using Spectre.Console.Rendering;
 
-namespace N_m3u8DL_RE.Column;
+namespace NuGet.Column;
 
 // 下载时沿用原列；处理时在同一行呈现当前阶段的数据。
 internal sealed class MediaProcessingColumn(ProgressColumn downloadColumn) : ProgressColumn

@@ -1,8 +1,8 @@
-﻿using N_m3u8DL_RE.Common.Entity;
-using N_m3u8DL_RE.Common.Enum;
+﻿using NuGet.Common.Entity;
+using NuGet.Common.Enum;
 using System.Text.Json.Serialization;
 
-namespace N_m3u8DL_RE.Common;
+namespace NuGet.Common;
 
 [JsonSourceGenerationOptions(
     WriteIndented = true,

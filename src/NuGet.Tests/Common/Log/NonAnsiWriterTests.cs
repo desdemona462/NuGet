@@ -1,6 +1,6 @@
-using N_m3u8DL_RE.Common.Log;
+using NuGet.Common.Log;
 
-namespace N_m3u8DL_RE.Tests.Common.Log;
+namespace NuGet.Tests.Common.Log;
 
 [Collection("Download console")]
 public class NonAnsiWriterTests

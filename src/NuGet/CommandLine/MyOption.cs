@@ -1,10 +1,10 @@
-﻿using N_m3u8DL_RE.Common.Enum;
-using N_m3u8DL_RE.Common.Log;
-using N_m3u8DL_RE.Entity;
-using N_m3u8DL_RE.Enum;
+﻿using NuGet.Common.Enum;
+using NuGet.Common.Log;
+using NuGet.Entity;
+using NuGet.Enum;
 using System.Net;
 
-namespace N_m3u8DL_RE.CommandLine;
+namespace NuGet.CommandLine;
 
 internal class MyOption
 {

@@ -1,10 +1,10 @@
-using N_m3u8DL_RE.Common.Entity;
-using N_m3u8DL_RE.Common.Enum;
-using N_m3u8DL_RE.CommandLine;
-using N_m3u8DL_RE.Entity;
-using N_m3u8DL_RE.Util;
+using NuGet.Common.Entity;
+using NuGet.Common.Enum;
+using NuGet.CommandLine;
+using NuGet.Entity;
+using NuGet.Util;
 
-namespace N_m3u8DL_RE.Tests.Util;
+namespace NuGet.Tests.Util;
 
 public class VodPartSelectionTests
 {

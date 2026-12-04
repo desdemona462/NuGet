@@ -1,16 +1,16 @@
 ﻿using Mp4SubtitleParser;
-using N_m3u8DL_RE.Column;
-using N_m3u8DL_RE.Common.Entity;
-using N_m3u8DL_RE.Common.Enum;
-using N_m3u8DL_RE.Common.Log;
-using N_m3u8DL_RE.Common.Resource;
-using N_m3u8DL_RE.Common.Util;
-using N_m3u8DL_RE.Config;
-using N_m3u8DL_RE.Downloader;
-using N_m3u8DL_RE.Entity;
-using N_m3u8DL_RE.Parser;
-using N_m3u8DL_RE.Parser.Mp4;
-using N_m3u8DL_RE.Util;
+using NuGet.Column;
+using NuGet.Common.Entity;
+using NuGet.Common.Enum;
+using NuGet.Common.Log;
+using NuGet.Common.Resource;
+using NuGet.Common.Util;
+using NuGet.Config;
+using NuGet.Downloader;
+using NuGet.Entity;
+using NuGet.Parser;
+using NuGet.Parser.Mp4;
+using NuGet.Util;
 using Spectre.Console;
 using System.Collections.Concurrent;
 using System.Diagnostics;
@@ -19,9 +19,9 @@ using System.Net;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks.Dataflow;
-using N_m3u8DL_RE.Enum;
+using NuGet.Enum;
 
-namespace N_m3u8DL_RE.DownloadManager;
+namespace NuGet.DownloadManager;
 
 internal class SimpleLiveRecordManager2
 {

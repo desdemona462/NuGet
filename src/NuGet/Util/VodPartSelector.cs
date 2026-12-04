@@ -2,18 +2,18 @@ using System.Globalization;
 using System.Collections.Concurrent;
 using System.Security.Cryptography;
 using System.Text.RegularExpressions;
-using N_m3u8DL_RE.Common.Entity;
-using N_m3u8DL_RE.Common.Log;
-using N_m3u8DL_RE.CommandLine;
-using N_m3u8DL_RE.Config;
-using N_m3u8DL_RE.Downloader;
-using N_m3u8DL_RE.Entity;
-using N_m3u8DL_RE.Common.Enum;
-using N_m3u8DL_RE.Common.Resource;
-using N_m3u8DL_RE.Common.Util;
+using NuGet.Common.Entity;
+using NuGet.Common.Log;
+using NuGet.CommandLine;
+using NuGet.Config;
+using NuGet.Downloader;
+using NuGet.Entity;
+using NuGet.Common.Enum;
+using NuGet.Common.Resource;
+using NuGet.Common.Util;
 using Spectre.Console;
 
-namespace N_m3u8DL_RE.Util;
+namespace NuGet.Util;
 
 internal static partial class VodPartSelector
 {

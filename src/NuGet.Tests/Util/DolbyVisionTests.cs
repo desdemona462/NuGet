@@ -1,17 +1,17 @@
 using System.Text.Json;
-using N_m3u8DL_RE.CommandLine;
-using N_m3u8DL_RE.Common.Entity;
-using N_m3u8DL_RE.Common.Enum;
-using N_m3u8DL_RE.Config;
-using N_m3u8DL_RE.DownloadManager;
-using N_m3u8DL_RE.Entity;
-using N_m3u8DL_RE.Enum;
-using N_m3u8DL_RE.Parser;
-using N_m3u8DL_RE.Parser.Config;
-using N_m3u8DL_RE.Util;
-using static N_m3u8DL_RE.Tests.TestSupport.DownloadTestHelper;
+using NuGet.CommandLine;
+using NuGet.Common.Entity;
+using NuGet.Common.Enum;
+using NuGet.Config;
+using NuGet.DownloadManager;
+using NuGet.Entity;
+using NuGet.Enum;
+using NuGet.Parser;
+using NuGet.Parser.Config;
+using NuGet.Util;
+using static NuGet.Tests.TestSupport.DownloadTestHelper;
 
-namespace N_m3u8DL_RE.Tests.Util;
+namespace NuGet.Tests.Util;
 
 [Collection("Download console")]
 public class DolbyVisionTests
@@ -206,7 +206,7 @@ public class DolbyVisionTests
         // FFmpeg 的公开 FATE Profile 7 样本，约 9 KiB：
         // https://fate-suite.ffmpeg.org/mov/dovi-p7.mp4
         await using (var resource = typeof(DolbyVisionTests).Assembly.GetManifestResourceStream(
-            "N_m3u8DL_RE.Tests.Resources.Media.DolbyVisionProfile7.mp4")!)
+            "NuGet.Tests.Resources.Media.DolbyVisionProfile7.mp4")!)
         await using (var file = File.Create(source))
             await resource.CopyToAsync(file);
         return source;

@@ -1,13 +1,13 @@
-using N_m3u8DL_RE.CommandLine;
-using N_m3u8DL_RE.Common.Log;
-using N_m3u8DL_RE.Config;
-using N_m3u8DL_RE.DownloadManager;
-using N_m3u8DL_RE.Parser;
-using N_m3u8DL_RE.Parser.Config;
-using N_m3u8DL_RE.Tests.TestSupport;
-using static N_m3u8DL_RE.Tests.TestSupport.DownloadTestHelper;
+using NuGet.CommandLine;
+using NuGet.Common.Log;
+using NuGet.Config;
+using NuGet.DownloadManager;
+using NuGet.Parser;
+using NuGet.Parser.Config;
+using NuGet.Tests.TestSupport;
+using static NuGet.Tests.TestSupport.DownloadTestHelper;
 
-namespace N_m3u8DL_RE.Tests.DownloadManager;
+namespace NuGet.Tests.DownloadManager;
 
 [Collection("Download console")]
 public sealed class IPTVRecordingTests : IDisposable

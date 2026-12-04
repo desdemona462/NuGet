@@ -2,9 +2,9 @@ using System.Collections.Concurrent;
 using System.ComponentModel;
 using System.Runtime.InteropServices;
 using System.Text.RegularExpressions;
-using N_m3u8DL_RE.Common.Util;
+using NuGet.Common.Util;
 
-namespace N_m3u8DL_RE.Util;
+namespace NuGet.Util;
 
 internal static class BinaryToolUtil
 {

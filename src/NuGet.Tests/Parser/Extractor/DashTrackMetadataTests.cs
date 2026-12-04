@@ -1,12 +1,12 @@
-using N_m3u8DL_RE.Common.Entity;
-using N_m3u8DL_RE.Common.Enum;
-using N_m3u8DL_RE.Entity;
-using N_m3u8DL_RE.Parser.Config;
-using N_m3u8DL_RE.Parser.Extractor;
-using N_m3u8DL_RE.Tests.TestSupport;
-using N_m3u8DL_RE.Util;
+using NuGet.Common.Entity;
+using NuGet.Common.Enum;
+using NuGet.Entity;
+using NuGet.Parser.Config;
+using NuGet.Parser.Extractor;
+using NuGet.Tests.TestSupport;
+using NuGet.Util;
 
-namespace N_m3u8DL_RE.Tests.Parser.Extractor;
+namespace NuGet.Tests.Parser.Extractor;
 
 [Collection("Download console")]
 public class DashTrackMetadataTests

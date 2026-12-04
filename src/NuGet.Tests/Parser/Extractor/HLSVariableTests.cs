@@ -1,14 +1,14 @@
 using System.Net;
 using System.Text;
-using N_m3u8DL_RE.Common.Enum;
-using N_m3u8DL_RE.Parser;
-using N_m3u8DL_RE.Parser.Config;
-using N_m3u8DL_RE.Parser.Extractor;
-using N_m3u8DL_RE.Parser.Processor;
-using N_m3u8DL_RE.Parser.Util;
-using N_m3u8DL_RE.Tests.TestSupport;
+using NuGet.Common.Enum;
+using NuGet.Parser;
+using NuGet.Parser.Config;
+using NuGet.Parser.Extractor;
+using NuGet.Parser.Processor;
+using NuGet.Parser.Util;
+using NuGet.Tests.TestSupport;
 
-namespace N_m3u8DL_RE.Tests.Parser.Extractor;
+namespace NuGet.Tests.Parser.Extractor;
 
 public class HLSVariableTests
 {

@@ -1,16 +1,16 @@
-﻿using N_m3u8DL_RE.Common.Log;
-using N_m3u8DL_RE.Common.Resource;
-using N_m3u8DL_RE.Entity;
+﻿using NuGet.Common.Log;
+using NuGet.Common.Resource;
+using NuGet.Entity;
 using Spectre.Console;
 using System.Text;
-using N_m3u8DL_RE.Enum;
-using N_m3u8DL_RE.Common.Entity;
-using N_m3u8DL_RE.Common.Enum;
+using NuGet.Enum;
+using NuGet.Common.Entity;
+using NuGet.Common.Enum;
 using System.Globalization;
 using System.Net.Sockets;
 using Mp4SubtitleParser;
 
-namespace N_m3u8DL_RE.Util;
+namespace NuGet.Util;
 
 internal static class MergeUtil
 {

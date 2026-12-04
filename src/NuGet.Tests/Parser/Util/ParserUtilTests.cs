@@ -1,8 +1,8 @@
-using N_m3u8DL_RE.Parser.Constants;
-using N_m3u8DL_RE.Parser.Util;
+using NuGet.Parser.Constants;
+using NuGet.Parser.Util;
 using Shouldly;
 
-namespace N_m3u8DL_RE.Tests.Parser.Util;
+namespace NuGet.Tests.Parser.Util;
 
 public class ParserUtilTests
 {

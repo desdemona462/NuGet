@@ -1,16 +1,16 @@
-using N_m3u8DL_RE.Downloader;
-using N_m3u8DL_RE.Common.Resource;
-using N_m3u8DL_RE.Common.Entity;
-using N_m3u8DL_RE.Common.Enum;
-using N_m3u8DL_RE.Common.Log;
-using N_m3u8DL_RE.Config;
-using N_m3u8DL_RE.Entity;
-using N_m3u8DL_RE.Enum;
-using N_m3u8DL_RE.Util;
+using NuGet.Downloader;
+using NuGet.Common.Resource;
+using NuGet.Common.Entity;
+using NuGet.Common.Enum;
+using NuGet.Common.Log;
+using NuGet.Config;
+using NuGet.Entity;
+using NuGet.Enum;
+using NuGet.Util;
 using Spectre.Console;
 using System.Text.RegularExpressions;
 
-namespace N_m3u8DL_RE.DownloadManager;
+namespace NuGet.DownloadManager;
 
 internal partial class SimpleDownloadManager
 {

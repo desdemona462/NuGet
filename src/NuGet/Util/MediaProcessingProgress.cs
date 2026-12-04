@@ -1,12 +1,12 @@
-using N_m3u8DL_RE.Column;
-using N_m3u8DL_RE.Common.Log;
-using N_m3u8DL_RE.Common.Resource;
-using N_m3u8DL_RE.Common.Util;
+using NuGet.Column;
+using NuGet.Common.Log;
+using NuGet.Common.Resource;
+using NuGet.Common.Util;
 using Spectre.Console;
 using System.Diagnostics;
 using System.Globalization;
 
-namespace N_m3u8DL_RE.Util;
+namespace NuGet.Util;
 
 internal sealed record MediaProgress(double? Fraction = null, long? Bytes = null, long? TotalBytes = null, double? Seconds = null);
 

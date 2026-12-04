@@ -1,10 +1,10 @@
-﻿using N_m3u8DL_RE.Common.Util;
-using N_m3u8DL_RE.Entity;
+﻿using NuGet.Common.Util;
+using NuGet.Entity;
 using Spectre.Console;
 using Spectre.Console.Rendering;
 using System.Collections.Concurrent;
 
-namespace N_m3u8DL_RE.Column;
+namespace NuGet.Column;
 
 internal class DownloadStatusColumn : ProgressColumn
 {

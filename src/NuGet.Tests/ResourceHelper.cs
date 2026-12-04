@@ -1,11 +1,11 @@
 using System.Reflection;
 
-namespace N_m3u8DL_RE.Tests;
+namespace NuGet.Tests;
 
 public static class ResourceHelper
 {
     private static readonly Assembly _assembly = Assembly.GetExecutingAssembly();
-    private const string ResourcePrefix = "N_m3u8DL_RE.Tests.Resources.";
+    private const string ResourcePrefix = "NuGet.Tests.Resources.";
 
     public static string Read(string fileName)
     {

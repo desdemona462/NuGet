@@ -1,7 +1,7 @@
 using System.Text;
-using N_m3u8DL_RE.Common.Util;
+using NuGet.Common.Util;
 
-namespace N_m3u8DL_RE.Tests.Common.Util;
+namespace NuGet.Tests.Common.Util;
 
 public class NetscapeCookieFileTests
 {

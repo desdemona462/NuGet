@@ -1,22 +1,22 @@
 using System.Globalization;
-using N_m3u8DL_RE.Parser.Config;
-using N_m3u8DL_RE.Common.Entity;
-using N_m3u8DL_RE.Common.Enum;
-using N_m3u8DL_RE.Parser;
+using NuGet.Parser.Config;
+using NuGet.Common.Entity;
+using NuGet.Common.Enum;
+using NuGet.Parser;
 using Spectre.Console;
-using N_m3u8DL_RE.Common.Resource;
-using N_m3u8DL_RE.Common.Log;
+using NuGet.Common.Resource;
+using NuGet.Common.Log;
 using System.Text;
-using N_m3u8DL_RE.Common.Util;
-using N_m3u8DL_RE.Processor;
-using N_m3u8DL_RE.Config;
-using N_m3u8DL_RE.Util;
-using N_m3u8DL_RE.DownloadManager;
-using N_m3u8DL_RE.CommandLine;
+using NuGet.Common.Util;
+using NuGet.Processor;
+using NuGet.Config;
+using NuGet.Util;
+using NuGet.DownloadManager;
+using NuGet.CommandLine;
 using System.Net;
-using N_m3u8DL_RE.Enum;
+using NuGet.Enum;
 
-namespace N_m3u8DL_RE;
+namespace NuGet;
 
 internal class Program
 {
@@ -657,8 +657,8 @@ internal class Program
         {
             var ver = System.Reflection.Assembly.GetExecutingAssembly().GetName().Version!;
             string nowVer = $"v{ver.Major}.{ver.Minor}.{ver.Build}";
-            string redirctUrl = await Get302Async("https://github.com/nilaoda/N_m3u8DL-RE/releases/latest");
-            string latestVer = redirctUrl.Replace("https://github.com/nilaoda/N_m3u8DL-RE/releases/tag/", "");
+            string redirctUrl = await Get302Async("https://github.com/desdemona462/NuGet/releases/latest");
+            string latestVer = redirctUrl.Replace("https://github.com/desdemona462/NuGet/releases/tag/", "");
             if (!latestVer.StartsWith(nowVer) && !latestVer.StartsWith("https"))
             {
                 Console.Title = $"{ResString.newVersionFound} {latestVer}";

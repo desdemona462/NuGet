@@ -1,8 +1,8 @@
-﻿using N_m3u8DL_RE.Common.Enum;
-using N_m3u8DL_RE.Common.Util;
+﻿using NuGet.Common.Enum;
+using NuGet.Common.Util;
 using Spectre.Console;
 
-namespace N_m3u8DL_RE.Common.Entity;
+namespace NuGet.Common.Entity;
 
 public class StreamSpec
 {

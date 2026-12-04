@@ -62,21 +62,21 @@ jobs:
         with:
           dotnet-version: ${{ env.DOTNET_SDK_VERSION }}
 
-      - run: powershell -Command "(Get-Content src/N_m3u8DL-RE/N_m3u8DL-RE.csproj) -replace '<TargetFramework>.*</TargetFramework>', '<TargetFramework>net10.0-windows</TargetFramework>' | Set-Content src/N_m3u8DL-RE/N_m3u8DL-RE.csproj"
-      - run: dotnet add src/N_m3u8DL-RE/N_m3u8DL-RE.csproj package YY-Thunks --version 1.1.4
-      - run: dotnet add src/N_m3u8DL-RE/N_m3u8DL-RE.csproj package VC-LTL --version 5.1.1
-      - run: dotnet publish src/N_m3u8DL-RE -p:TargetPlatformMinVersion=6.0 -r win-x86 -c Release -o artifact-x86
+      - run: powershell -Command "(Get-Content src/NuGet/NuGet.csproj) -replace '<TargetFramework>.*</TargetFramework>', '<TargetFramework>net10.0-windows</TargetFramework>' | Set-Content src/NuGet/NuGet.csproj"
+      - run: dotnet add src/NuGet/NuGet.csproj package YY-Thunks --version 1.1.4
+      - run: dotnet add src/NuGet/NuGet.csproj package VC-LTL --version 5.1.1
+      - run: dotnet publish src/NuGet -p:TargetPlatformMinVersion=6.0 -r win-x86 -c Release -o artifact-x86
 
       - name: Package [win-x86]
         run: |
           cd artifact-x86
-          zip ../N_m3u8DL-RE_${{ needs.set-date.outputs.tag }}_win-NT6.0-x86_${{ needs.set-date.outputs.date }}.zip N_m3u8DL-RE.exe
+          zip ../NuGet_${{ needs.set-date.outputs.tag }}_win-NT6.0-x86_${{ needs.set-date.outputs.date }}.zip NuGet.exe
 
       - name: Upload Artifact[win-x86]
         uses: actions/upload-artifact@v4
         with:
           name: win-NT6.0-x86
-          path: N_m3u8DL-RE_${{ needs.set-date.outputs.tag }}_win-NT6.0-x86_${{ needs.set-date.outputs.date }}.zip
+          path: NuGet_${{ needs.set-date.outputs.tag }}_win-NT6.0-x86_${{ needs.set-date.outputs.date }}.zip
 
   build-win-x64-arm64:
     runs-on: windows-latest
@@ -95,35 +95,35 @@ jobs:
         with:
           dotnet-version: ${{ env.DOTNET_SDK_VERSION }}
 
-      - run: dotnet publish src/N_m3u8DL-RE -r win-x64 -c Release -o artifact-x64
-      - run: dotnet publish src/N_m3u8DL-RE -r win-arm64 -c Release -o artifact-arm64
+      - run: dotnet publish src/NuGet -r win-x64 -c Release -o artifact-x64
+      - run: dotnet publish src/NuGet -r win-arm64 -c Release -o artifact-arm64
 
       - name: Verify completion [Windows PowerShell 5.1]
         shell: powershell
-        run: ./src/N_m3u8DL-RE.Tests/CommandLine/PowerShellCompletion.Tests.ps1 -BinaryPath ./artifact-x64/N_m3u8DL-RE.exe
+        run: ./src/NuGet.Tests/CommandLine/PowerShellCompletion.Tests.ps1 -BinaryPath ./artifact-x64/NuGet.exe
 
       - name: Verify completion [PowerShell 7]
         shell: pwsh
-        run: ./src/N_m3u8DL-RE.Tests/CommandLine/PowerShellCompletion.Tests.ps1 -BinaryPath ./artifact-x64/N_m3u8DL-RE.exe
+        run: ./src/NuGet.Tests/CommandLine/PowerShellCompletion.Tests.ps1 -BinaryPath ./artifact-x64/NuGet.exe
 
       - name: Package [win]
         run: |
           cd artifact-x64
-          zip ../N_m3u8DL-RE_${{ needs.set-date.outputs.tag }}_win-x64_${{ needs.set-date.outputs.date }}.zip N_m3u8DL-RE.exe
+          zip ../NuGet_${{ needs.set-date.outputs.tag }}_win-x64_${{ needs.set-date.outputs.date }}.zip NuGet.exe
           cd ../artifact-arm64
-          zip ../N_m3u8DL-RE_${{ needs.set-date.outputs.tag }}_win-arm64_${{ needs.set-date.outputs.date }}.zip N_m3u8DL-RE.exe
+          zip ../NuGet_${{ needs.set-date.outputs.tag }}_win-arm64_${{ needs.set-date.outputs.date }}.zip NuGet.exe
 
       - name: Upload Artifact [win-x64]
         uses: actions/upload-artifact@v4
         with:
           name: win-x64
-          path: N_m3u8DL-RE_${{ needs.set-date.outputs.tag }}_win-x64_${{ needs.set-date.outputs.date }}.zip
+          path: NuGet_${{ needs.set-date.outputs.tag }}_win-x64_${{ needs.set-date.outputs.date }}.zip
 
       - name: Upload Artifact [win-arm64]
         uses: actions/upload-artifact@v4
         with:
           name: win-arm64
-          path: N_m3u8DL-RE_${{ needs.set-date.outputs.tag }}_win-arm64_${{ needs.set-date.outputs.date }}.zip
+          path: NuGet_${{ needs.set-date.outputs.tag }}_win-arm64_${{ needs.set-date.outputs.date }}.zip
 
   build-android-bionic-x64-arm64:
     runs-on: windows-latest
@@ -150,27 +150,27 @@ jobs:
         with:
           dotnet-version: ${{ env.DOTNET_SDK_VERSION }}
 
-      - run: dotnet publish src/N_m3u8DL-RE -r linux-bionic-x64 -p:DisableUnsupportedError=true -p:PublishAotUsingRuntimePack=true -o artifact
-      - run: dotnet publish src/N_m3u8DL-RE -r linux-bionic-arm64 -p:DisableUnsupportedError=true -p:PublishAotUsingRuntimePack=true -o artifact-arm64
+      - run: dotnet publish src/NuGet -r linux-bionic-x64 -p:DisableUnsupportedError=true -p:PublishAotUsingRuntimePack=true -o artifact
+      - run: dotnet publish src/NuGet -r linux-bionic-arm64 -p:DisableUnsupportedError=true -p:PublishAotUsingRuntimePack=true -o artifact-arm64
 
       - name: Package [linux-bionic]
         run: |
           cd artifact
-          tar -czvf ../N_m3u8DL-RE_${{ needs.set-date.outputs.tag }}_android-bionic-x64_${{ needs.set-date.outputs.date }}.tar.gz N_m3u8DL-RE
+          tar -czvf ../NuGet_${{ needs.set-date.outputs.tag }}_android-bionic-x64_${{ needs.set-date.outputs.date }}.tar.gz NuGet
           cd ../artifact-arm64
-          tar -czvf ../N_m3u8DL-RE_${{ needs.set-date.outputs.tag }}_android-bionic-arm64_${{ needs.set-date.outputs.date }}.tar.gz N_m3u8DL-RE
+          tar -czvf ../NuGet_${{ needs.set-date.outputs.tag }}_android-bionic-arm64_${{ needs.set-date.outputs.date }}.tar.gz NuGet
 
       - name: Upload Artifact [linux-bionic-x64]
         uses: actions/upload-artifact@v4
         with:
           name: android-bionic-x64
-          path: N_m3u8DL-RE_${{ needs.set-date.outputs.tag }}_android-bionic-x64_${{ needs.set-date.outputs.date }}.tar.gz
+          path: NuGet_${{ needs.set-date.outputs.tag }}_android-bionic-x64_${{ needs.set-date.outputs.date }}.tar.gz
 
       - name: Upload Artifact[linux-bionic-arm64]
         uses: actions/upload-artifact@v4
         with:
           name: android-bionic-arm64
-          path: N_m3u8DL-RE_${{ needs.set-date.outputs.tag }}_android-bionic-arm64_${{ needs.set-date.outputs.date }}.tar.gz
+          path: NuGet_${{ needs.set-date.outputs.tag }}_android-bionic-arm64_${{ needs.set-date.outputs.date }}.tar.gz
 
   build-linux-x64:
     runs-on: ubuntu-latest
@@ -203,24 +203,24 @@ jobs:
               export PATH=\"/opt/dotnet:\$PATH\"
           
               # 编译 Native AOT 输出到挂载的 artifact 目录
-              dotnet publish src/N_m3u8DL-RE -r linux-musl-x64 -c Release -o /workspace/artifact
+              dotnet publish src/NuGet -r linux-musl-x64 -c Release -o /workspace/artifact
             "
 
       # Docker 将纯静态 x64 产物写入挂载目录，可使用宿主机的 PowerShell 直接验证。
       - name: Verify completion [PowerShell 7]
         shell: pwsh
-        run: ./src/N_m3u8DL-RE.Tests/CommandLine/PowerShellCompletion.Tests.ps1 -BinaryPath ./artifact/N_m3u8DL-RE
+        run: ./src/NuGet.Tests/CommandLine/PowerShellCompletion.Tests.ps1 -BinaryPath ./artifact/NuGet
 
       - name: Package [linux-x64]
         run: |
           cd artifact
-          tar -czvf ../N_m3u8DL-RE_${{ needs.set-date.outputs.tag }}_linux-x64_${{ needs.set-date.outputs.date }}.tar.gz N_m3u8DL-RE
+          tar -czvf ../NuGet_${{ needs.set-date.outputs.tag }}_linux-x64_${{ needs.set-date.outputs.date }}.tar.gz NuGet
 
       - name: Upload Artifact [linux-x64]
         uses: actions/upload-artifact@v4
         with:
           name: linux-x64
-          path: N_m3u8DL-RE_${{ needs.set-date.outputs.tag }}_linux-x64_${{ needs.set-date.outputs.date }}.tar.gz
+          path: NuGet_${{ needs.set-date.outputs.tag }}_linux-x64_${{ needs.set-date.outputs.date }}.tar.gz
 
   build-linux-arm64:
     runs-on: ubuntu-latest
@@ -283,7 +283,7 @@ jobs:
               export PATH=\"/opt/dotnet:\$PATH\"
           
               # 交叉编译
-              dotnet publish src/N_m3u8DL-RE -r linux-musl-arm64 -c Release \
+              dotnet publish src/NuGet -r linux-musl-arm64 -c Release \
                 -p:SysRoot=/crossrootfs/arm64 \
                 -p:CppCompilerAndLinker=clang \
                 -p:StripSymbols=true \
@@ -293,13 +293,13 @@ jobs:
       - name: Package [linux-arm64]
         run: |
           cd artifact
-          tar -czvf ../N_m3u8DL-RE_${{ needs.set-date.outputs.tag }}_linux-arm64_${{ needs.set-date.outputs.date }}.tar.gz N_m3u8DL-RE
+          tar -czvf ../NuGet_${{ needs.set-date.outputs.tag }}_linux-arm64_${{ needs.set-date.outputs.date }}.tar.gz NuGet
 
       - name: Upload Artifact [linux-x64]
         uses: actions/upload-artifact@v4
         with:
           name: linux-arm64
-          path: N_m3u8DL-RE_${{ needs.set-date.outputs.tag }}_linux-arm64_${{ needs.set-date.outputs.date }}.tar.gz
+          path: NuGet_${{ needs.set-date.outputs.tag }}_linux-arm64_${{ needs.set-date.outputs.date }}.tar.gz
 
   build-mac-x64-arm64:
     runs-on: macos-latest
@@ -314,33 +314,33 @@ jobs:
         uses: actions/setup-dotnet@v3
         with:
           dotnet-version: ${{ env.DOTNET_SDK_VERSION }}
-      - run: dotnet publish src/N_m3u8DL-RE -r osx-arm64 -c Release -o artifact-arm64 
-      - run: dotnet publish src/N_m3u8DL-RE -r osx-x64 -c Release -o artifact-x64 
+      - run: dotnet publish src/NuGet -r osx-arm64 -c Release -o artifact-arm64 
+      - run: dotnet publish src/NuGet -r osx-x64 -c Release -o artifact-x64 
 
       - name: Verify completion [PowerShell 7]
         shell: pwsh
         run: |
           $architecture = $env:RUNNER_ARCH.ToLowerInvariant()
-          ./src/N_m3u8DL-RE.Tests/CommandLine/PowerShellCompletion.Tests.ps1 -BinaryPath "./artifact-$architecture/N_m3u8DL-RE"
+          ./src/NuGet.Tests/CommandLine/PowerShellCompletion.Tests.ps1 -BinaryPath "./artifact-$architecture/NuGet"
 
       - name: Package [osx]
         run: |
           cd artifact-x64
-          tar -czvf ../N_m3u8DL-RE_${{ needs.set-date.outputs.tag }}_osx-x64_${{ needs.set-date.outputs.date }}.tar.gz N_m3u8DL-RE
+          tar -czvf ../NuGet_${{ needs.set-date.outputs.tag }}_osx-x64_${{ needs.set-date.outputs.date }}.tar.gz NuGet
           cd ../artifact-arm64
-          tar -czvf ../N_m3u8DL-RE_${{ needs.set-date.outputs.tag }}_osx-arm64_${{ needs.set-date.outputs.date }}.tar.gz N_m3u8DL-RE
+          tar -czvf ../NuGet_${{ needs.set-date.outputs.tag }}_osx-arm64_${{ needs.set-date.outputs.date }}.tar.gz NuGet
 
       - name: Upload Artifact [osx-x64]
         uses: actions/upload-artifact@v4
         with:
           name: osx-x64
-          path: N_m3u8DL-RE_${{ needs.set-date.outputs.tag }}_osx-x64_${{ needs.set-date.outputs.date }}.tar.gz
+          path: NuGet_${{ needs.set-date.outputs.tag }}_osx-x64_${{ needs.set-date.outputs.date }}.tar.gz
 
       - name: Upload Artifact[osx-arm64]
         uses: actions/upload-artifact@v4
         with:
           name: osx-arm64
-          path: N_m3u8DL-RE_${{ needs.set-date.outputs.tag }}_osx-arm64_${{ needs.set-date.outputs.date }}.tar.gz
+          path: NuGet_${{ needs.set-date.outputs.tag }}_osx-arm64_${{ needs.set-date.outputs.date }}.tar.gz
 
   create_release:
     name: Create release
@@ -358,7 +358,7 @@ jobs:
         uses: ncipollo/release-action@v1
         with:
           tag: ${{ github.event.inputs.tag }}
-          name: N_m3u8DL-RE_${{ github.event.inputs.tag }}
+          name: NuGet_${{ github.event.inputs.tag }}
           artifacts: "android-bionic-x64/*,android-bionic-arm64/*,linux-x64/*,linux-arm64/*,linux-musl-x64/*,linux-musl-arm64/*,osx-x64/*,osx-arm64/*,win-x64/*,win-arm64/*,win-NT6.0-x86/*"
           draft: false
           allowUpdates: true

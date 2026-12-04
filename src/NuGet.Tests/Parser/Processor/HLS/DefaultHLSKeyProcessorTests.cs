@@ -1,9 +1,9 @@
-using N_m3u8DL_RE.Common.Enum;
-using N_m3u8DL_RE.Parser.Config;
-using N_m3u8DL_RE.Parser.Processor.HLS;
+using NuGet.Common.Enum;
+using NuGet.Parser.Config;
+using NuGet.Parser.Processor.HLS;
 using Shouldly;
 
-namespace N_m3u8DL_RE.Tests.Parser.Processor.HLS;
+namespace NuGet.Tests.Parser.Processor.HLS;
 
 public class DefaultHLSKeyProcessorTests
 {
@@ -168,7 +168,7 @@ public class DefaultHLSKeyProcessorTests
         }
     }
 
-    private static N_m3u8DL_RE.Common.Entity.EncryptInfo Process(
+    private static NuGet.Common.Entity.EncryptInfo Process(
         DefaultHLSKeyProcessor processor, ParserConfig config, string keyUri, string method, string iv)
     {
         var keyLine = $"#EXT-X-KEY:METHOD={method},URI=\"{keyUri}\",IV={iv}";

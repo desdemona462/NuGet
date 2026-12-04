@@ -1,6 +1,6 @@
 ﻿using Spectre.Console;
 
-namespace N_m3u8DL_RE.Entity;
+namespace NuGet.Entity;
 
 internal class Mediainfo
 {

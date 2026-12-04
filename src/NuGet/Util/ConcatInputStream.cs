@@ -1,6 +1,6 @@
-using N_m3u8DL_RE.Common.Resource;
+using NuGet.Common.Resource;
 
-namespace N_m3u8DL_RE.Util;
+namespace NuGet.Util;
 
 // 在多个分片上提供可 seek 的只读流；只保留当前分片的句柄，支持 MP4 box 读取和虚拟输入传输。
 internal sealed class ConcatInputStream : Stream

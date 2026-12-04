@@ -1,8 +1,8 @@
 using System.CommandLine;
 using System.CommandLine.Parsing;
-using N_m3u8DL_RE.Common.Resource;
+using NuGet.Common.Resource;
 
-namespace N_m3u8DL_RE.CommandLine;
+namespace NuGet.CommandLine;
 
 internal sealed record ConfigFile(string[] Arguments, string[] Defaults)
 {
@@ -32,7 +32,7 @@ internal sealed record ConfigFile(string[] Arguments, string[] Defaults)
         // 容器中可能没有有效的用户家目录，此时不回退到当前工作目录。
         if (!Path.IsPathRooted(directory))
             return string.Empty;
-        return Path.Combine(directory, "N_m3u8DL-RE", "config.conf");
+        return Path.Combine(directory, "NuGet", "config.conf");
     }
 
     internal static ConfigFile Load(string[] args, string? defaultPath = null)

@@ -1,4 +1,4 @@
-﻿namespace N_m3u8DL_RE.Common.Entity;
+﻿namespace NuGet.Common.Entity;
 
 // 主要处理 EXT-X-DISCONTINUITY，也承载 DASH Period 与 HLS MAP 的初始化边界。
 public class MediaPart
