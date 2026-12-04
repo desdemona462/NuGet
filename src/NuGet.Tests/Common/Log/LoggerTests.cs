@@ -7,7 +7,7 @@ public class LoggerTests
     [Fact]
     public void ClaimAutoLogFile_SameTimestamp_ReturnsDistinctExistingFiles()
     {
-        var dir = Path.Combine(Path.GetTempPath(), "nm3u8dlre_log_" + Guid.NewGuid().ToString("N"));
+        var dir = Path.Combine(Path.GetTempPath(), "nuget_log_" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(dir);
         try
         {

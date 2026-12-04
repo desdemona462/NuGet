@@ -2,9 +2,9 @@
 
 Cross-platform DASH/HLS/MSS download tool. Supports on-demand and live streaming (DASH/HLS).
 
-[![img](https://img.shields.io/github/stars/nilaoda/N_m3u8DL-RE?label=%E7%82%B9%E8%B5%9E)](https://github.com/nilaoda/N_m3u8DL-RE)  [![img](https://img.shields.io/github/last-commit/nilaoda/N_m3u8DL-RE?label=%E6%9C%80%E8%BF%91%E6%8F%90%E4%BA%A4)](https://github.com/nilaoda/N_m3u8DL-RE)  [![img](https://img.shields.io/github/release/nilaoda/N_m3u8DL-RE?label=%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC)](https://github.com/nilaoda/N_m3u8DL-RE/releases)  [![img](https://img.shields.io/github/license/nilaoda/N_m3u8DL-RE?label=%E8%AE%B8%E5%8F%AF%E8%AF%81)](https://github.com/nilaoda/N_m3u8DL-RE)   [![img](https://img.shields.io/github/downloads/nilaoda/N_m3u8DL-RE/total?label=%E4%B8%8B%E8%BD%BD%E9%87%8F)](https://github.com/nilaoda/N_m3u8DL-RE/releases)
+[![img](https://img.shields.io/github/stars/desdemona462/NuGet?label=%E7%82%B9%E8%B5%9E)](https://github.com/desdemona462/NuGet)  [![img](https://img.shields.io/github/last-commit/desdemona462/NuGet?label=%E6%9C%80%E8%BF%91%E6%8F%90%E4%BA%A4)](https://github.com/desdemona462/NuGet)  [![img](https://img.shields.io/github/release/desdemona462/NuGet?label=%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC)](https://github.com/desdemona462/NuGet/releases)  [![img](https://img.shields.io/github/license/desdemona462/NuGet?label=%E8%AE%B8%E5%8F%AF%E8%AF%81)](https://github.com/desdemona462/NuGet)   [![img](https://img.shields.io/github/downloads/desdemona462/NuGet/total?label=%E4%B8%8B%E8%BD%BD%E9%87%8F)](https://github.com/desdemona462/NuGet/releases)
 
-If you encounter a bug, please first confirm whether you are using the latest version of the software. (If you are using a release version, it is recommended to go to the [Actions](https://github.com/nilaoda/N_m3u8DL-RE/actions) page to download the latest automatically built version and check if the issue has already been fixed.) If you are using the latest version and the issue still exists, you can check the [Issues](https://github.com/nilaoda/N_m3u8DL-RE/issues) section to see if someone else has encountered a similar problem. If not, feel free to open a new issue.
+If you encounter a bug, please first confirm whether you are using the latest version of the software. (If you are using a release version, it is recommended to go to the [Actions](https://github.com/desdemona462/NuGet/actions) page to download the latest automatically built version and check if the issue has already been fixed.) If you are using the latest version and the issue still exists, you can check the [Issues](https://github.com/desdemona462/NuGet/issues) section to see if someone else has encountered a similar problem. If not, feel free to open a new issue.
 
 ---
 
@@ -470,7 +470,7 @@ From v0.1.5, you can try to enable `live-pipe-mux` instead of the above command
 > [!NOTE]
 > If the network environment is not stable, do not enable `live-pipe-mux`. The data read in the pipeline is handled by ffmpeg, and it is easy to lose live data in some environments.
 
-From v0.1.8, you can set the environment variable `RE_LIVE_PIPE_OPTIONS` to change some options of ffmpeg when `live-pipe-mux` is enabled: <https://github.com/nilaoda/N_m3u8DL-RE/issues/162#issuecomment-1592462532>
+From v0.1.8, you can set the environment variable `RE_LIVE_PIPE_OPTIONS` to change some options of ffmpeg when `live-pipe-mux` is enabled.
 
 ---
 
