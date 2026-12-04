@@ -1,0 +1,28 @@
+name: Test NuGet Build
+
+on:
+  push:
+    branches: [NuGet]
+  workflow_dispatch:
+
+env:
+  DOTNET_SDK_VERSION: "10.0.300"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ env.DOTNET_SDK_VERSION }}
+
+      - name: Build
+        run: dotnet build src/NuGet.sln
+
+      - name: Test
+        run: dotnet test src/NuGet.sln
+
+      - name: Completion resource
+        run: dotnet run --project src/NuGet -- --generate-completion powershell | head -5
