@@ -1,62 +1,60 @@
-# NuGet
+# NuGet [EN]
 
-[See English version here](README.en.md)
-
-跨平台的DASH/HLS/MSS下载工具。支持点播、直播(DASH/HLS)。
+Cross-platform DASH/HLS/MSS download tool. Supports on-demand and live streaming (DASH/HLS).
 
 [![img](https://img.shields.io/github/stars/desdemona462/NuGet?label=%E7%82%B9%E8%B5%9E)](https://github.com/desdemona462/NuGet)  [![img](https://img.shields.io/github/last-commit/desdemona462/NuGet?label=%E6%9C%80%E8%BF%91%E6%8F%90%E4%BA%A4)](https://github.com/desdemona462/NuGet)  [![img](https://img.shields.io/github/release/desdemona462/NuGet?label=%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC)](https://github.com/desdemona462/NuGet/releases)  [![img](https://img.shields.io/github/license/desdemona462/NuGet?label=%E8%AE%B8%E5%8F%AF%E8%AF%81)](https://github.com/desdemona462/NuGet)   [![img](https://img.shields.io/github/downloads/desdemona462/NuGet/total?label=%E4%B8%8B%E8%BD%BD%E9%87%8F)](https://github.com/desdemona462/NuGet/releases)
 
-遇到 BUG 请首先确认软件是否为最新版本（如果是 Release 版本，建议到 [Actions](https://github.com/desdemona462/NuGet/actions) 页面下载最新自动构建版本后查看问题是否已经被修复），如果确认版本最新且问题依旧存在，可以到 [Issues](https://github.com/desdemona462/NuGet/issues) 中查找是否有人遇到过相关问题，没有的话再进行询问。
+If you encounter a bug, please first confirm whether you are using the latest version of the software. (If you are using a release version, it is recommended to go to the [Actions](https://github.com/desdemona462/NuGet/actions) page to download the latest automatically built version and check if the issue has already been fixed.) If you are using the latest version and the issue still exists, you can check the [Issues](https://github.com/desdemona462/NuGet/issues) section to see if someone else has encountered a similar problem. If not, feel free to open a new issue.
 
 ---
 
-版本较低的Windows系统自带的终端可能不支持本程序，替代方案：在 [cmder](https://github.com/cmderdev/cmder) 中运行。
+The built-in terminal in older versions of Windows may not support this program. As an alternative, try running it in [cmder](https://github.com/cmderdev/cmder).
 
-Arch Linux 可以从 AUR 获取：[n-m3u8dl-re-bin](https://aur.archlinux.org/packages/n-m3u8dl-re-bin)、[n-m3u8dl-re-git](https://aur.archlinux.org/packages/n-m3u8dl-re-git)
+Arch Linux users can install from AUR: [n-m3u8dl-re-bin](https://aur.archlinux.org/packages/n-m3u8dl-re-bin), [n-m3u8dl-re-git](https://aur.archlinux.org/packages/n-m3u8dl-re-git)
 
 ```bash
-# Arch Linux 及其衍生版安装 NuGet 发行版 (该源非本人维护)
+# Install NuGet release version on Arch Linux and its derivatives (not maintained by the author)
 yay -Syu n-m3u8dl-re-bin
 
-# Arch Linux 及其衍生版安装 NuGet 开发版 (该源非本人维护)
+# Install NuGet development version on Arch Linux and its derivatives (not maintained by the author)
 yay -Syu n-m3u8dl-re-git
 ```
 
 ---
 
-## PowerShell 补全
+## PowerShell completion
 
-支持 Windows PowerShell 5.1 和 PowerShell 7。补全脚本内嵌在可执行文件中。将 `NuGet` 加入 `PATH`，然后在 PowerShell 中加载：
+Supports Windows PowerShell 5.1 and PowerShell 7. The completion script is embedded in the executable. Add `NuGet` to `PATH`, then load it in PowerShell:
 
 ```powershell
 NuGet --generate-completion powershell | Out-String | Invoke-Expression
 ```
 
-输入 `NuGet --sub-` 后按 Tab 可补全参数名；`--sub-format`、`--log-level`、`--ui-language` 等参数可补全可选值，文件和目录使用 PowerShell 的默认路径补全。以 `./NuGet` 或完整路径调用程序时也可以使用。
+Type `NuGet --sub-` and press Tab to complete option names. Options such as `--sub-format`, `--log-level` and `--ui-language` also complete their accepted values. Files and directories use PowerShell's default path completion. Calling the executable with `./NuGet` or its full path also works.
 
-加载仅对当前会话有效。如需每次启动时启用，可将上面的命令写入 `$PROFILE`。也可用 `--generate-completion powershell` 单独查看或保存脚本。
+Loading applies to the current session. To enable completion on startup, add the command above to `$PROFILE`. Use `--generate-completion powershell` on its own to view or save the script.
 
-## Cookie 文件
+## Cookie files
 
-使用 `--cookies cookies.txt` 读取浏览器导出的 Netscape 格式 Cookie 文件：
+Use `--cookies cookies.txt` to load a browser export in Netscape cookie format:
 
 ```text
 NuGet "https://example.com/video.m3u8" --cookies "cookies.txt"
 ```
 
-Cookie 会按请求的域名、路径、HTTPS 条件及有效期匹配，适用于清单、密钥、初始化文件和分片，支持点播及直播。若同时设置 `-H "Cookie: ..."`，则以手动请求头为准。服务器更新的 Cookie 仅保存在内存中，不回写文件。
+Cookies are matched by domain, path, HTTPS requirement and expiration for manifests, keys, initialization files and segments, including VOD and live streams. A custom `-H "Cookie: ..."` header takes precedence. Server cookie updates are kept in memory and are not written back to the file.
 
-## 配置文件
+## Configuration file
 
-常用选项可以保存到 UTF-8 文本配置文件中，程序启动时自动读取：
+Save common options in a UTF-8 text file. The program automatically reads:
 
-- Linux / macOS：`~/.config/NuGet/config.conf`；若设置了绝对路径的 `XDG_CONFIG_HOME`，则使用 `$XDG_CONFIG_HOME/NuGet/config.conf`。
-- Windows：`%APPDATA%\NuGet\config.conf`。
+- Linux / macOS: `~/.config/NuGet/config.conf`, or `$XDG_CONFIG_HOME/NuGet/config.conf` when `XDG_CONFIG_HOME` is an absolute path.
+- Windows: `%APPDATA%\NuGet\config.conf`.
 
-程序不会自动创建配置文件，默认文件不存在时使用内置默认值。配置沿用命令行参数语法，支持以 `#` 开头的注释行；包含空格的参数值使用双引号：
+The program does not create this file automatically. A missing default file uses the built-in defaults. Configuration files use command-line argument syntax, support comment lines starting with `#`, and accept double-quoted values containing spaces:
 
 ```text
-# 常用下载选项
+# Common download options
 -mt
 --no-log
 --auto-select
@@ -64,7 +62,7 @@ Cookie 会按请求的域名、路径、HTTPS 条件及有效期匹配，适用�
 --save-dir "Downloads/My Videos"
 ```
 
-优先级为 **命令行 > 配置文件 > 内置默认值**。同一选项按短名和长名识别，单值选项由命令行替换配置值，被替换的值不再进行下载参数转换或文件读取。`--key`、`--ad-keyword`、`--mux-import` 等可重复选项按配置在前、命令行在后的顺序合并。`-H` / `--header` 按请求头名称合并，名称不区分大小写；不同名称保留，同名以命令行为准。布尔选项可用 `false` 关闭，例如 `--no-log false`。配置中的 HTTP 超时也视为手动指定，会关闭直播的自动超时调整。
+Precedence is **command line > configuration file > built-in defaults**. Short and long aliases identify the same option. Command-line values replace configured values for single-value options; replaced values are not converted or read by download option parsers. Repeatable options such as `--key`, `--ad-keyword` and `--mux-import` are combined with configuration values first and command-line values last. `-H` / `--header` values are merged by case-insensitive header name: distinct headers are retained, and command-line values override configured headers with the same name. Use `false` to disable a configured boolean, for example `--no-log false`. A configured HTTP timeout counts as an explicit timeout and disables automatic live timeout adjustment.
 
 ```text
 NuGet "https://example.com/video.m3u8" --thread-count 8
@@ -72,83 +70,83 @@ NuGet "https://example.com/video.m3u8" --config "custom.conf"
 NuGet "https://example.com/video.m3u8" --no-config
 ```
 
-`--config FILE` 只读取指定文件，替代默认配置；文件不存在或内容无效时报错。`--no-config` 不读取配置文件，不能与 `--config` 同时使用。配置只允许保存下载选项，不允许保存下载地址、配置加载选项或帮助、版本、补全操作。相对路径按当前工作目录解析，程序目录和当前目录不会被自动搜索。
+`--config FILE` loads only the specified file instead of the default configuration; missing or invalid files are errors. `--no-config` disables configuration loading and cannot be combined with `--config`. Configuration files may contain download options only, not input URLs, configuration-loading options, help, version or completion actions. Relative paths use the current working directory. The executable directory and working directory are not searched automatically.
 
-帮助信息会使用配置中的 UI 语言；生成补全脚本及 Tab 补全请求不读取配置。原有 `@args.txt` 参数文件仍可使用，其中的参数具有命令行优先级。
+Help uses the configured UI language. Completion script generation and Tab completion do not read configuration files. Existing `@args.txt` response files remain supported and their arguments have command-line precedence.
 
-Docker 部署建议将配置只读挂载到 `/config/config.conf`，并传入 `--config /config/config.conf`，不依赖容器的 HOME 或运行用户。
+For Docker, mount the file read-only at `/config/config.conf` and pass `--config /config/config.conf`, independently of the container's HOME or runtime user.
 
-## IPTV 频道列表
+## IPTV channel lists
 
 ```text
-# 交互选择 HTTP TS 直播频道，录制 3 分钟
+# Select HTTP TS live channels interactively and record for 3 minutes
 NuGet channels.m3u --live-record-limit 00:03:00
 
-# 按频道名称筛选；for=all 可同时录制多个匹配频道，分别保存
+# Select by channel name; for=all records all matching channels in separate files
 NuGet channels.m3u -sv "name=^Channel A$:for=best" --live-record-limit 00:03:00
 NuGet channels.m3u -sv "name=^Channel:for=all" --live-record-limit 00:03:00
 ```
 
-## 工具命令
+## Utility commands
 
-| 命令 | 用途 |
+| Command | Purpose |
 | --- | --- |
-| `concat` | 按顺序拼接文件字节，不解析容器，也不需要 FFmpeg；完整 MP4 等文件通常应使用 `merge` |
-| `merge` | 将多段媒体按时间顺序连接，使用 FFmpeg 流复制，不转码；各段编码及轨道结构需兼容 |
-| `mux` | 把视频、音频和字幕作为不同轨道放入同一文件，不将各输入首尾连接 |
-| `doctor` | 检查外部工具的路径、版本及系统环境；`--json` 可输出诊断报告 |
+| `concat` | Append file bytes in order without parsing containers or requiring FFmpeg; use `merge` for complete MP4 files |
+| `merge` | Join media in sequence using FFmpeg stream copy without transcoding; codecs and track layouts must be compatible |
+| `mux` | Put video, audio and subtitles into separate tracks in one file, without joining inputs in sequence |
+| `doctor` | Check external tool paths, versions and the system environment; `--json` produces a diagnostic report |
 
-三个文件工具都接受 `-i 文件`、`-i 目录`，也可用 `--input-dir 目录` 指定一个目录。`-i` 可重复，输入之间保持指定顺序；`--input-dir` 不能与 `-i` 混用。
+All three file tools accept `-i FILE`, `-i DIR`, or `--input-dir DIR`. Repeat `-i` to set input order; `--input-dir` cannot be combined with `-i`.
 
-- 目录自动识别优先处理有 RE 轨道命名、init 或 parts 等布局的目录，选择匹配的 init 和解密分片；多轨道任务目录请使用 `mux`。单段 `parts` 目录可恢复，多段点播仍需分别处理。
-- 普通目录自动读取常见音视频文件（如 TS、MP4、MKV、M4A、AAC、MP3），`mux` 还读取 SRT、VTT、ASS 等字幕。普通目录不递归，文件按自然顺序排列，例如 `clip1.mp4`、`clip2.mp4`、`clip10.mp4`。
-- `--pattern "*.mp4"` 可用于任一种目录输入，明确按文件名筛选，替代 RE 轨道识别；适合从混合目录选文件，或覆盖自动识别结果，将各文件作为独立混流输入。处理 RE 的 init/裸分片时应使用自动识别。
-- `merge` 自动对完整 MP4、MKV、M4A 等容器使用 `DEMUXER`，对 TS 和带 init 的分片轨道使用 `LOCAL_HTTP`。显式指定或配置的 `--ffmpeg-concat-mode` 优先。
-- 添加 `--dry-run` 可预览最终输入顺序、所选分片和合并模式，不写文件，也不要求 FFmpeg。输出不能覆盖输入；建议将输出放在输入目录外，避免下次扫描时选入旧输出。
+- Automatic directory discovery prioritizes directories with RE track names, init files or parts layouts, selecting matching init and decrypted segments. Use `mux` for multi-track task directories. Single-part `parts` layouts are supported; multi-part VOD still needs separate handling.
+- Ordinary directories accept common audio/video formats such as TS, MP4, MKV, M4A, AAC and MP3; `mux` also accepts subtitles such as SRT, VTT and ASS. Discovery is non-recursive and uses natural filename order: `clip1.mp4`, `clip2.mp4`, `clip10.mp4`.
+- Use `--pattern "*.mp4"` with either directory syntax to select files explicitly, bypassing RE track discovery. This can override automatic track discovery and treat each file as a separate mux input. Use automatic discovery for RE init/media segments.
+- `merge` automatically uses `DEMUXER` for complete containers such as MP4, MKV and M4A, and `LOCAL_HTTP` for TS and init-based segment tracks. Explicit or configured `--ffmpeg-concat-mode` values take precedence.
+- Add `--dry-run` to preview the final input order, selected segments and merge mode without writing files or requiring FFmpeg. Outputs cannot overwrite input files; keep outputs outside input directories so later scans do not include old outputs.
 
 ```text
-# 字节拼接，无需 FFmpeg
+# Concatenate file bytes without FFmpeg
 NuGet concat -i 1.ts -i 2.ts -o combined.ts
 
-# 显式筛选文件，按文件名自然排序；-i 目录也支持 --pattern
-# --input-dir 不能与 -i 混用
+# Select files explicitly in natural filename order; --pattern also works with -i DIR
+# --input-dir cannot be combined with -i
 NuGet concat --input-dir segments --pattern "*.ts" -o combined.ts
 
-# 自动识别目录内的 MP4 等媒体文件并按顺序合并，无需手动选择输入模式
+# Discover and merge MP4 or other media files in sequence, selecting the input mode automatically
 NuGet merge -i clips -o merged.mp4
-# 只选 MP4，并预览输入顺序和合并模式
+# Select only MP4 files and preview their order and merge mode
 NuGet merge --input-dir clips --pattern "*.mp4" -o merged.mp4 --dry-run
 
-# 混流视频、音频和字幕
-# 默认自动调整字幕时间轴，原文件不变；添加 --auto-subtitle-fix false 可关闭
+# Mux video, audio and subtitles
+# Subtitle timing is adjusted automatically, preserving source files; disable with --auto-subtitle-fix false
 NuGet mux -i video.mp4 -i audio.m4a -i subtitle.srt -o output.mp4
-# 也可自动发现普通目录内的媒体和字幕，每个文件作为独立输入
+# Discover media and subtitles in an ordinary directory, treating each file as a separate input
 NuGet mux --input-dir tracks -o output.mkv
 
-# 单段点播或直播录制的分片未合并时，直接从任务目录合并各轨道并混流；原分片保留
+# Merge tracks and mux a single-part VOD download or live recording; original segments are preserved
 NuGet mux -i index_2026-10-10_23-56-12 -o recording.mkv
 
-# 也可指定各轨道目录，并设置语言或标题
-NuGet mux -i video_segments -i "path=audio_segments:lang=eng:name=English" -i "path=subtitle_segments:lang=chi:name=中文" -o recording.mkv
+# Track directories also accept language and title metadata
+NuGet mux -i video_segments -i "path=audio_segments:lang=eng:name=English" -i "path=subtitle_segments:lang=chi:name=Chinese" -o recording.mkv
 
-# 单独合并一条轨道（自动选择对应 init 和已解密分片）
+# Merge one track (automatically selecting matching init and decrypted segments)
 NuGet merge -i video_segments -o video.mp4
-# 二进制合并也支持未解密分片，供后续解密或其他处理
+# Binary concatenation also supports encrypted segments for later decryption or processing
 NuGet concat -i video_segments -o video.mp4
 
-# 设置轨道语言（lang）、轨道标题（name）和影片标题（--title）
-# --mux-import 可追加外部音轨或字幕；lang、name 均可省略
-NuGet mux -i video.mp4 -i "path=audio.m4a:lang=eng:name=English" --mux-import "path=subtitle.srt:lang=zh-Hans:name=简体中文" --title "影片标题" -o output.mkv
-# 复合参数值内的冒号需写为 \:，例如 path=C\:\media\audio.m4a:lang=eng
+# Set track language (lang), track title (name) and movie title (--title)
+# --mux-import appends external audio or subtitles; lang and name are optional
+NuGet mux -i video.mp4 -i "path=audio.m4a:lang=eng:name=English" --mux-import "path=subtitle.srt:lang=zh-Hans:name=Simplified Chinese" --title "Movie Title" -o output.mkv
+# Escape colons within compound values as \:, e.g. path=C\:\media\audio.m4a:lang=eng
 
-# 检查工具版本和系统环境
+# Check tool versions and system environment
 NuGet doctor
 NuGet doctor --json > doctor.json
 ```
 
-## 命令行参数
+## Command line parameters
 
-过长的自动保存名、自定义保存名和模板生成的文件名会自动缩短，并附加短哈希以减少重名。长度按 UTF-8 字节计算，不会截断中文或 emoji；自动名称的时间戳和输出文件的媒体扩展名会预留空间。
+Long automatic names, custom save names and expanded filename patterns are shortened with a hash suffix to reduce collisions. Limits use UTF-8 bytes without splitting Chinese characters or emoji, with space reserved for automatic timestamps and media extensions.
 
 ```
 Description:
@@ -158,127 +156,127 @@ Usage:
   NuGet <input> [options]
 
 Arguments:
-  <input>  链接或文件
+  <input>  Input Url or File
 
 Options:
-  --config <FILE>                                         读取指定配置文件，替代用户默认配置；命令行选项优先
-  --no-config                                             不读取配置文件，不能与 --config 同时使用
-  --tmp-dir <tmp-dir>                                     设置临时文件存储目录
-  --save-dir <save-dir>                                   设置输出目录
-  --save-name <save-name>                                 设置保存文件名
-  --save-pattern <save-pattern>                           设置保存文件命名模板. 输入 "--morehelp save-pattern" 以查看变量和示例
-  --log-file-path <log-file-path>                         设置日志文件路径, 例如 C:\Logs\log.txt
-  --base-url <base-url>                                   设置BaseURL
-  --thread-count <number>                                 设置下载线程数 [default: 10]
-  --download-retry-count <number>                         每个分片下载异常时的重试次数；直播失败分片独立补片，超过补片窗口后标记缺片 [default: 7]
-  --http-request-timeout <seconds>                        HTTP请求超时(秒)；直播分片自动调整且手动设置也不超过两倍片长，限制连续无数据等待，不限制总下载时长 [default: 100]
-  --http-version <1.1|2>                                 HTTP协议版本；默认使用1.1，选择2时优先HTTP/2并允许回退HTTP/1.1 [default: 1.1]
-  --force-ansi-console                                    强制认定终端支持 ANSI 输出
-  --no-ansi-color                                         去除ANSI颜色
-  --auto-select                                           自动选择所有类型的最佳轨道 [default: False]
-  --skip-merge                                            跳过合并分片 [default: False]
-  --skip-download                                         跳过下载 [default: False]
-  --check-segments-count                                  检测实际下载的分片数量和预期数量是否匹配 [default: True]
-  --binary-merge                                          二进制合并 [default: False]
-  --ffmpeg-concat-mode <DEMUXER|LOCAL_HTTP|PROTOCOL>      FFmpeg 合并输入方式：LOCAL_HTTP 本机虚拟输入(默认)，PROTOCOL 直接打开全部分片，DEMUXER 使用文件列表 [default: LOCAL_HTTP]
-  --use-ffmpeg-concat-demuxer                             使用 concat 分离器合并，等同于 --ffmpeg-concat-mode DEMUXER；同一层同时指定时优先 [default: False]
-  --del-after-done                                        完成后删除临时文件 [default: True]
-  --no-date-info                                          混流时不写入日期信息 [default: False]
-  --no-log                                                关闭日志文件输出 [default: False]
-  --write-meta-json                                       解析后的信息是否输出json文件 [default: True]
-  --append-url-params                                     将输入URL的查询参数添加至分片；本地清单使用 --base-url 的参数 [default: False]
-  -mt, --concurrent-download                              并发下载已选择的音频、视频和字幕 [default: False]
-  -H, --header <header>                                   为HTTP请求设置特定的请求头, 例如:
+  --config <FILE>                                         Read a configuration file instead of the user default; command-line options take precedence
+  --no-config                                             Disable configuration loading; cannot be combined with --config
+  --tmp-dir <tmp-dir>                                     Set temporary file directory
+  --save-dir <save-dir>                                   Set output directory
+  --save-name <save-name>                                 Set output filename
+  --save-pattern <save-pattern>                           Set output filename pattern. Use "--morehelp save-pattern" for variables and examples
+  --log-file-path <log-file-path>                         Set log file path, Example: C:\Logs\log.txt
+  --base-url <base-url>                                   Set BaseURL
+  --thread-count <number>                                 Set download thread count [default: 10]
+  --download-retry-count <number>                         Retries per segment; live segments retry separately within a bounded recovery window [default: 7]
+  --http-request-timeout <seconds>                        HTTP timeout in seconds; live segment waits are capped at twice the segment duration, including manual settings; bounds read stalls, not total download time [default: 100]
+  --http-version <1.1|2>                                 HTTP version; defaults to 1.1; selecting 2 prefers HTTP/2 and allows fallback to HTTP/1.1 [default: 1.1]
+  --force-ansi-console                                    Force assuming the terminal supports ANSI output
+  --no-ansi-color                                         Remove ANSI colors
+  --auto-select                                           Automatically selects the best tracks of all types [default: False]
+  --skip-merge                                            Skip segments merge [default: False]
+  --skip-download                                         Skip download [default: False]
+  --check-segments-count                                  Check if the actual number of segments downloaded matches the expected number [default: True]
+  --binary-merge                                          Binary merge [default: False]
+  --ffmpeg-concat-mode <DEMUXER|LOCAL_HTTP|PROTOCOL>      FFmpeg merge input: LOCAL_HTTP local virtual input (default), PROTOCOL opens all segments directly, DEMUXER uses a file list [default: LOCAL_HTTP]
+  --use-ffmpeg-concat-demuxer                             Merge with the concat demuxer; equivalent to --ffmpeg-concat-mode DEMUXER, taking precedence when both are supplied at the same level [default: False]
+  --del-after-done                                        Delete temporary files when done [default: True]
+  --no-date-info                                          Date information is not written during muxing [default: False]
+  --no-log                                                Disable log file output [default: False]
+  --write-meta-json                                       Write meta json after parsed [default: True]
+  --append-url-params                                     Append input URL query parameters to segments; local manifests use --base-url parameters [default: False]
+  -mt, --concurrent-download                              Concurrently download the selected audio, video and subtitles [default: False]
+  -H, --header <header>                                   Pass custom header(s) to server, Example:
                                                           -H "Cookie: mycookie" -H "User-Agent: iOS"
-  --cookies <FILE>                                        读取 Netscape 格式的 Cookie 文件；手动设置的 Cookie 请求头优先
-  --sub-only                                              只选取字幕轨道 [default: False]
-  --sub-format <SRT|VTT>                                  字幕输出类型 [default: SRT]
-  --auto-subtitle-fix                                     自动修正字幕 [default: True]
-  --ffmpeg-binary-path <PATH>                             ffmpeg可执行程序路径, 例如 C:\Tools\ffmpeg.exe
-  --log-level <DEBUG|ERROR|INFO|OFF|WARN>                 设置日志级别 [default: INFO]
-  --ui-language <en-US|zh-CN|zh-TW>                       设置UI语言
-  --urlprocessor-args <urlprocessor-args>                 此字符串将直接传递给URL Processor
-  --key <key>                                             设置解密密钥, 程序调用mp4decrypt/shaka-packager/ffmpeg进行解密. 格式:
+  --cookies <FILE>                                        Load cookies from a Netscape cookie file; a custom Cookie header takes precedence
+  --sub-only                                              Select only subtitle tracks [default: False]
+  --sub-format <SRT|VTT>                                  Subtitle output format [default: SRT]
+  --auto-subtitle-fix                                     Automatically fix subtitles [default: True]
+  --ffmpeg-binary-path <PATH>                             Path to the ffmpeg binary, like C:\Tools\ffmpeg.exe
+  --log-level <DEBUG|ERROR|INFO|OFF|WARN>                 Set log level [default: INFO]
+  --ui-language <en-US|zh-CN|zh-TW>                       Set UI language
+  --urlprocessor-args <urlprocessor-args>                 Give these arguments to the URL Processors.
+  --key <key>                                             Set decryption key(s) to mp4decrypt/shaka-packager/ffmpeg. format:
                                                           --key KID1:KEY1 --key KID2:KEY2
-                                                          对于KEY相同的情况可以直接输入 --key KEY
-                                                          KID 和 KEY 均支持 16 字节 HEX 或 Base64；Base64 可省略末尾的 =
-  --key-text-file <key-text-file>                         设置密钥文件,程序将从文件中按KID搜寻KEY以解密.(不建议使用特大文件)
-  --decryption-engine <FFMPEG|MP4DECRYPT|SHAKA_PACKAGER>  设置解密时使用的第三方程序 [default: MP4DECRYPT]
-  --decryption-binary-path <PATH>                         MP4解密所用工具的路径, 例如 C:\Tools\mp4decrypt.exe
-  --mp4-real-time-decryption                              实时解密MP4分片 [default: False]
-  -R, --max-speed <SPEED>                                 设置限速，单位支持 Mbps 或 Kbps，如：15M 100K
-  -M, --mux-after-done <OPTIONS>                          所有工作完成时尝试混流分离的音视频. 输入 "--morehelp mux-after-done" 以查看详细信息
-  --custom-hls-method <METHOD>                            指定HLS加密方式 (AES_128|AES_128_ECB|CENC|CHACHA20|NONE|SAMPLE_AES|SAMPLE_AES_CTR|UNKNOWN)
-  --custom-hls-key <FILE|HEX|BASE64>                      指定HLS解密KEY. 可以是文件, HEX或Base64
-  --custom-hls-iv <FILE|HEX|BASE64>                       指定HLS解密IV. 可以是文件, HEX或Base64
-  --custom-hls-scope <SCOPE>                              指定自定义HLS加密方式、KEY和IV的适用范围 (ALL|VIDEO|AUDIO) [default: ALL]
-  --use-system-proxy                                      使用系统默认代理 [default: True]
-  --custom-proxy <URL>                                    设置请求代理, 如 http://127.0.0.1:8888
-  --interface <INTERFACE>                                 指定请求使用的网卡名或本机 IP，如 eth1 或 192.168.1.10
-  --custom-range <RANGE>                                  仅下载部分分片. 输入 "--morehelp custom-range" 以查看详细信息
-  --task-start-at <yyyyMMddHHmmss>                        在此时间之前不会开始执行任务
-  --live-perform-as-vod                                   以点播方式下载直播流 [default: False]
-  --live-real-time-merge                                  录制直播时实时合并 [default: False]
-  --live-keep-segments                                    录制直播并开启实时合并时依然保留分片 [default: True]
-  --live-pipe-mux                                         录制直播并开启实时合并时通过管道+ffmpeg实时混流到TS文件 [default: False]
-  --live-fix-vtt-by-audio                                 通过读取音频文件的起始时间修正VTT字幕 [default: False]
-  --live-record-limit <HH:mm:ss>                          录制直播时的录制时长限制
-  --live-wait-time <SEC>                                  手动设置直播列表刷新间隔
-  --live-idle-timeout <SEC>                               直播列表连续指定秒数无新分片时停止录制（默认关闭）
-  --live-take-count <NUM>                                 手动设置录制直播时首次获取分片的数量 [default: 16]
-  --live-catchup <TIME>                                   从指定历史时间下载直播，支持回看时长或日期时间；覆盖 --live-take-count
-  --mux-import <OPTIONS>                                  混流时引入外部媒体文件. 输入 "--morehelp mux-import" 以查看详细信息
-  -sv, --select-video <OPTIONS>                           通过正则表达式选择符合要求的视频流. 输入 "--morehelp select-video" 以查看详细信息
-  -sa, --select-audio <OPTIONS>                           通过正则表达式选择符合要求的音频流. 输入 "--morehelp select-audio" 以查看详细信息
-  -ss, --select-subtitle <OPTIONS>                        通过正则表达式选择符合要求的字幕流. 输入 "--morehelp select-subtitle" 以查看详细信息
-  -dv, --drop-video <OPTIONS>                             通过正则表达式去除符合要求的视频流. 支持与 --select-video 相同的参数, 输入 "--morehelp select-video" 以查看详细信息
-  -da, --drop-audio <OPTIONS>                             通过正则表达式去除符合要求的音频流. 支持与 --select-video 相同的参数, 输入 "--morehelp select-video" 以查看详细信息
-  -ds, --drop-subtitle <OPTIONS>                          通过正则表达式去除符合要求的字幕流. 支持与 --select-video 相同的参数, 输入 "--morehelp select-video" 以查看详细信息
-  --ad-keyword <REG>                                      设置广告分片的URL关键字(正则表达式)
-  --vod-select-parts                                      控制点播选段交互：不传则自动判断，true 强制显示，false 关闭（空格勾选，回车确认）
-  --vod-list-parts                                        按媒体配置归组列出点播段的编号和总时长后退出 [default: False]
-  --vod-drop-parts <IDS>                                  按 --vod-list-parts 的编号排除点播段及对应音频/字幕，例如 0,2-4
-  --disable-update-check                                  禁用版本更新检测 [default: False]
-  --allow-hls-multi-ext-map                               允许直播HLS中的多个#EXT-X-MAP(实验性；点播默认支持) [default: False]
-  --morehelp <OPTION>                                     查看某个选项的详细帮助信息
-  --generate-completion <SHELL>                           输出内嵌的补全脚本（powershell）
+                                                          or use --key KEY if all tracks share the same key.
+                                                          KID and KEY accept 16-byte HEX or Base64; trailing Base64 padding (=) is optional.
+  --key-text-file <key-text-file>                         Set the kid-key file, the program will search the KEY with KID from the file.(Very large file are not recommended)
+  --decryption-engine <FFMPEG|MP4DECRYPT|SHAKA_PACKAGER>  Set the third-party program used for decryption [default: MP4DECRYPT]
+  --decryption-binary-path <PATH>                         Path to the tool used for MP4 decryption, like C:\Tools\mp4decrypt.exe
+  --mp4-real-time-decryption                              Decrypt MP4 segments in real time [default: False]
+  -R, --max-speed <SPEED>                                 Set speed limit, Mbps or Kbps, for example: 15M 100K.
+  -M, --mux-after-done <OPTIONS>                          Mux the downloaded streams after all tasks finish. Use "--morehelp mux-after-done" for more details
+  --custom-hls-method <METHOD>                            Set HLS encryption method (AES_128|AES_128_ECB|CENC|CHACHA20|NONE|SAMPLE_AES|SAMPLE_AES_CTR|UNKNOWN)
+  --custom-hls-key <FILE|HEX|BASE64>                      Set the HLS decryption key. Can be file, HEX or Base64
+  --custom-hls-iv <FILE|HEX|BASE64>                       Set the HLS decryption iv. Can be file, HEX or Base64
+  --custom-hls-scope <SCOPE>                              Apply custom HLS method, key and IV to selected media type (ALL|VIDEO|AUDIO) [default: ALL]
+  --use-system-proxy                                      Use system default proxy [default: True]
+  --custom-proxy <URL>                                    Set web request proxy, like http://127.0.0.1:8888
+  --interface <INTERFACE>                                 Use the specified network interface or local IP address, e.g. eth1 or 192.168.1.10
+  --custom-range <RANGE>                                  Download only part of the segments. Use "--morehelp custom-range" for more details
+  --task-start-at <yyyyMMddHHmmss>                        Task execution will not start before this time
+  --live-perform-as-vod                                   Download live streams as vod [default: False]
+  --live-real-time-merge                                  Real-time merge into file when recording live [default: False]
+  --live-keep-segments                                    Keep segments when recording a live (liveRealTimeMerge enabled) [default: True]
+  --live-pipe-mux                                         Real-time muxing to TS file through pipeline + ffmpeg (liveRealTimeMerge enabled) [default: False]
+  --live-fix-vtt-by-audio                                 Correct VTT sub by reading the start time of the audio file [default: False]
+  --live-record-limit <HH:mm:ss>                          Recording time limit when recording live
+  --live-wait-time <SEC>                                  Manually set the live playlist refresh interval
+  --live-idle-timeout <SEC>                               Stop recording when a live playlist has no new segments for this many seconds (disabled by default)
+  --live-take-count <NUM>                                 Manually set the number of segments downloaded for the first time when recording live [default: 16]
+  --live-catchup <TIME>                                   Download live history from a lookback duration or date/time; overrides --live-take-count
+  --mux-import <OPTIONS>                                  Import external media files when muxing. Use "--morehelp mux-import" for more details
+  -sv, --select-video <OPTIONS>                           Select video streams by regular expressions. Use "--morehelp select-video" for more details
+  -sa, --select-audio <OPTIONS>                           Select audio streams by regular expressions. Use "--morehelp select-audio" for more details
+  -ss, --select-subtitle <OPTIONS>                        Select subtitle streams by regular expressions. Use "--morehelp select-subtitle" for more details
+  -dv, --drop-video <OPTIONS>                             Drop video streams by regular expressions. Accepts the same options as --select-video, use "--morehelp select-video" for more details
+  -da, --drop-audio <OPTIONS>                             Drop audio streams by regular expressions. Accepts the same options as --select-video, use "--morehelp select-video" for more details
+  -ds, --drop-subtitle <OPTIONS>                          Drop subtitle streams by regular expressions. Accepts the same options as --select-video, use "--morehelp select-video" for more details
+  --ad-keyword <REG>                                      Set URL keywords (regular expressions) for AD segments
+  --vod-select-parts                                      Control VOD section selection: omitted = automatic, true = always prompt, false = disable (Space/Enter)
+  --vod-list-parts                                        List VOD sections grouped by media configuration, with IDs and total durations, then exit [default: False]
+  --vod-drop-parts <IDS>                                  Exclude VOD sections and matching audio/subtitles by --vod-list-parts IDs, e.g. 0,2-4
+  --disable-update-check                                  Disable version update check [default: False]
+  --allow-hls-multi-ext-map                               Allow multiple #EXT-X-MAP in live HLS (experimental; enabled for VOD) [default: False]
+  --morehelp <OPTION>                                     Show detailed help for an option
+  --generate-completion <SHELL>                           Print the embedded completion script (powershell)
   -?, -h, --help                                          Show help and usage information
   --version                                               Show version information
 
 ```
 
-`--interface` 支持网卡名（如 `eth1`、`en0`、`Wi-Fi`）或本机 IP 地址。网卡名约束实际出口，IP 地址指定连接的源地址。使用代理时，约束应用于本机到代理的连接；DNS 仍由系统解析。绑定失败会明确报错，不会回退到其他网卡。Linux 按网卡名绑定可能需要额外权限，报错会包含系统原因。
+`--interface` accepts a network interface name (e.g. `eth1`, `en0` or `Wi-Fi`) or a local IP address. A name constrains the outgoing interface; an IP binds the connection source address. With a proxy, it applies to the connection to the proxy. DNS uses the system resolver. Binding failures are reported without falling back to another interface. Linux binding by name may require additional permissions; the diagnostic includes the system error.
 
-`--custom-hls-scope VIDEO` 仅对主播放列表中的视频流应用 `--custom-hls-method`、`--custom-hls-key` 和 `--custom-hls-iv`；`AUDIO` 仅对音频流应用。纯音频变体可通过 `CODECS` 识别；缺少足够类型信息的主变体仍按视频处理。默认 `ALL` 保持原有行为。直接输入单条媒体播放列表时无法识别轨道类型，自定义参数会应用于该播放列表。
+`--custom-hls-scope VIDEO` applies `--custom-hls-method`, `--custom-hls-key`, and `--custom-hls-iv` only to video renditions in a master playlist; `AUDIO` selects audio renditions. Audio-only variants can be identified through `CODECS`; variants without enough type information still use the video scope. The default `ALL` preserves the existing behavior. A standalone media playlist has no rendition type, so the custom settings apply to that playlist.
 
-交互下载多段点播时，会按实际媒体配置归组，用空格勾选要保留的组、回车确认；默认全部保留。相同配置的重复段只显示一次，时长存在明显间隔时再按段时长分组，不自动判定广告。HLS 会读取各类 init 的实际编码、分辨率及音频配置，界面不显示 init URL。不传 `--vod-select-parts` 时自动判断是否显示；使用 `--auto-select` 或选流过滤器时不自动弹出。`--vod-select-parts`（或 `--vod-select-parts true`）强制显示，`--vod-select-parts false` 明确关闭选段交互；相同配置且时长接近的广告仍需用 URL 规则或编号排除。
+Interactive VOD downloads group repeated sections by actual media configuration. Use Space to toggle groups and Enter to confirm; all groups are kept by default. A clear gap in section durations further separates groups without classifying ads automatically. HLS inspects each distinct init for codecs, resolution and audio configuration; init URLs are omitted from the UI. Omitting `--vod-select-parts` keeps automatic detection; `--auto-select` and stream filters do not trigger this prompt automatically. Use `--vod-select-parts` (or `--vod-select-parts true`) to force the prompt, or `--vod-select-parts false` to disable section selection. Ads with the same configuration and similar durations still require URL rules or explicit section IDs.
 
-脚本可用 `--vod-list-parts` 查看归组后的原始编号，再用 `--vod-drop-parts 0,2-4` 排除指定段。DASH 编号为原 Period 顺序（从 0 开始），HLS 为原不连续序号（起点可能不同）；同一不连续段的 MAP 一并处理，音视频和字幕同步排除。没有独立不连续标记的 HLS MAP 可用 `--ad-keyword` 匹配 init/媒体 URL。`--custom-range` 仍使用源分片编号，选择后不重排。
+For scripts, `--vod-list-parts` lists grouped original section IDs and `--vod-drop-parts 0,2-4` removes specified sections across video, audio and subtitles. DASH IDs are original Period positions starting at 0; HLS uses original discontinuity sequence numbers. All MAPs within a discontinuity section stay together. For MAP changes without discontinuities, use `--ad-keyword` to match init/media URLs. `--custom-range` retains source segment indices after selection.
 
 <details>
-<summary>点击查看More Help</summary>
+<summary>Click to view "More Help" section</summary>
 
 ```
 More Help:
 
   --mux-after-done
 
-所有工作完成时尝试混流分离的音视频. 你能够以:分隔形式指定如下参数:
+Mux the downloaded streams after all tasks finish. OPTIONS is a colon separated list of:
 
-* format=FORMAT: 指定混流容器 mkv, mp4, ts
-* muxer=MUXER: 指定混流程序 ffmpeg, mkvmerge (默认: ffmpeg)
-* bin_path=PATH: 指定程序路径 (默认: 自动寻找)
-* skip_sub=BOOL: 是否忽略下载的字幕（外部导入字幕仍参与混流） (默认: false)
-* keep=BOOL: 混流成功后是否保留轨道文件；外部导入文件始终保留 (默认: false)
+* format=FORMAT: set container. mkv, mp4, ts
+* muxer=MUXER: set muxer. ffmpeg, mkvmerge (Default: ffmpeg)
+* bin_path=PATH: set binary file path. (Default: auto)
+* skip_sub=BOOL: skip downloaded subtitles; externally imported subtitles are still muxed (Default: false)
+* keep=BOOL: keep track files after successful muxing; external imports are always preserved (Default: false)
 
-format= 可省略，如 -M mp4；mkvmerge 仅用于 MKV。参数值中的冒号需写为 \:，包含空格时请用引号包住整个参数。
+The format= prefix is optional, e.g. -M mp4. Use mkvmerge for MKV output only. Escape colons in values as \: and quote the entire argument if it contains spaces.
 
-例如:
-# 混流为mp4容器
+Examples:
+# mux to mp4
 -M format=mp4
-# 使用mkvmerge, 自动寻找程序
+# use mkvmerge, auto detect bin path
 -M format=mkv:muxer=mkvmerge
-# 使用mkvmerge, 自定义程序路径
+# use mkvmerge, set bin path
 -M "format=mkv:muxer=mkvmerge:bin_path=C\:\Program Files\MKVToolNix\mkvmerge.exe"
 ```
 
@@ -287,21 +285,21 @@ More Help:
 
   --mux-import
 
-混流时引入本地媒体文件，可重复指定。主命令需同时启用 -M，mux 子命令也可使用。
-可直接传入文件路径，或以 : 分隔如下参数（不支持目录）：
+Import local media files when muxing; repeat for multiple files. Requires -M in the main command; also available in the mux subcommand.
+Pass a file path directly, or use these colon-separated options (directories are not supported):
 
-* path=PATH: 指定媒体文件路径
-* lang=CODE: 指定轨道语言代码，如 eng、zh-Hans（可选）
-* name=NAME: 指定轨道标题（可选）
+* path=PATH: media file path
+* lang=CODE: track language code, e.g. eng or zh-Hans (optional)
+* name=NAME: track title (optional)
 
-复合参数值中的冒号需写为 \:（包括 Windows 盘符）；直接传入路径时无需转义冒号。包含空格时请用引号包住整个参数。
+Escape colons in option values as \: (including Windows drive letters). Direct file paths do not need colon escaping. Quote the entire argument when it contains spaces.
 
-例如:
-# 直接引入外部字幕
+Examples:
+# Import a subtitle file directly
 --mux-import "D:\media\subtitle.srt"
-# 指定字幕语言和标题
---mux-import "path=zh-Hans.srt:lang=zh-Hans:name=中文 (简体)"
-# 引入外部音轨和字幕
+# Set subtitle language and title
+--mux-import "path=en-US.srt:lang=en-US:name=English (Original)"
+# Import audio and subtitles
 --mux-import "path=D\:\media\audio.m4a:lang=eng:name=English Audio" --mux-import "path=D\:\media\subtitle.srt:lang=eng:name=English Subtitles"
 ```
 
@@ -310,43 +308,43 @@ More Help:
 
   --select-video
 
-通过正则表达式选择符合要求的视频流. 你能够以:分隔形式指定如下参数.
-同样的参数也适用于 --select-audio/-sa, --select-subtitle/-ss 以及对应的 --drop-video/--drop-audio/--drop-subtitle 选项.
+Select video streams by regular expressions. OPTIONS is a colon (:) separated list of the following sub-keys.
+The same sub-keys also work for --select-audio/-sa, --select-subtitle/-ss and the matching --drop-video/--drop-audio/--drop-subtitle options.
 
-* id=REGEX: 按 GroupId 匹配
-* lang=REGEX: 按语言代码匹配
-* name=REGEX: 按名称匹配
-* codecs=REGEX: 按编码匹配 (如 hvc1, avc1, mp4a)
-* res=REGEX: 按分辨率匹配 (如 ^1920x, ^3840x)
-* frame=REGEX: 按帧率匹配
-* channel=REGEX: 按音频声道数匹配 (如 6, 2)
-* range=REGEX: 按视频动态范围匹配 (如 SDR, HDR, PQ)
-* url=REGEX: 按流 URL 匹配
-* period=REGEX: 按 DASH Period id 匹配 (多Period MPD, 如广告/分段)
-* segsMin=number: 仅保留分片数 >= number 的流
-* segsMax=number: 仅保留分片数 <= number 的流
-* plistDurMin=hms: 仅保留时长 >= hms 的流 (如 1h20m30s, 90s)
-* plistDurMax=hms: 仅保留时长 <= hms 的流
-* bwMin=int: 仅保留码率 >= int Kbps 的流
-* bwMax=int: 仅保留码率 <= int Kbps 的流
-* role=string: 按 DASH role 匹配 (Subtitle, Main, Alternate, Supplementary, Commentary, Dub, Description, Sign, Metadata, ForcedSubtitle)
-* for=FOR: 每种基础语言按码率选择 best[number] 或 worst[number]，all 保留全部匹配流 (默认: best)
+* id=REGEX: match by group/stream id
+* lang=REGEX: match by language code
+* name=REGEX: match by stream name
+* codecs=REGEX: match by codecs (e.g. hvc1, avc1, mp4a)
+* res=REGEX: match by resolution (e.g. ^1920x, ^3840x)
+* frame=REGEX: match by frame rate
+* channel=REGEX: match by audio channel count (e.g. 6, 2)
+* range=REGEX: match by video range (e.g. SDR, HDR, PQ)
+* url=REGEX: match by stream URL
+* period=REGEX: match by DASH Period id (multi-Period MPD, e.g. ads/chapters)
+* segsMin=number: keep streams with at least number segments
+* segsMax=number: keep streams with at most number segments
+* plistDurMin=hms: keep streams whose playlist duration >= hms (e.g. 1h20m30s, 90s)
+* plistDurMax=hms: keep streams whose playlist duration <= hms
+* bwMin=int: keep streams with bandwidth >= int Kbps
+* bwMax=int: keep streams with bandwidth <= int Kbps
+* role=string: match by DASH role (Subtitle, Main, Alternate, Supplementary, Commentary, Dub, Description, Sign, Metadata, ForcedSubtitle)
+* for=FOR: keep best[number] or worst[number] by bandwidth per base language, or all matched streams (Default: best)
 
-例如:
-# 选择最佳视频
+Examples:
+# select best video
 -sv best
-# 选择4K+HEVC视频
+# select 4K+HEVC video
 -sv res="^3840x":codecs=hvc1:for=best
-# 选择长度至少为1小时20分钟30秒的视频
+# Select best video with duration of at least 1 hour 20 minutes 30 seconds
 -sv plistDurMin="1h20m30s":for=best
 -sv role="main":for=best
-# 选择码率在800Kbps至1Mbps之间的视频
+# Select video with bandwidth between 800Kbps and 1Mbps
 -sv bwMin=800:bwMax=1000
-# 去除分片数不超过2的字幕流 (如 trick-play/广告列表)
+# Drop subtitle streams that have at most 2 segments (e.g. trick-play/ad playlists)
 -ds segsMax=2:for=all --auto-select
-# 仅保留主内容 Period (排除广告 Period)
+# Keep only the main content Period (exclude ad Periods)
 -sv period="main":for=best
-# 去除广告 Period 的视频
+# Drop video from the ad Period
 -dv period="ad":for=all
 ```
 
@@ -355,14 +353,14 @@ More Help:
 
   --select-audio
 
-通过正则表达式选择符合要求的音频流. 完整筛选参数见 --morehelp select-video
+Select audio streams by regular expressions. Use --morehelp select-video for all filter options.
 
-例如:
-# 选择所有音频
+Examples:
+# select all
 -sa all
-# 选择最佳英语音轨
+# select best eng audio
 -sa lang=en:for=best
-# 分别选择英语和日语中最佳的2条音轨
+# select the best 2 audio tracks for each language, Japanese and English
 -sa lang="ja|en":for=best2
 -sa role="main":for=best
 ```
@@ -372,13 +370,13 @@ More Help:
 
   --select-subtitle
 
-通过正则表达式选择符合要求的字幕流. 完整筛选参数见 --morehelp select-video
+Select subtitle streams by regular expressions. Use --morehelp select-video for all filter options.
 
-例如:
-# 选择所有字幕
+Examples:
+# select all subs
 -ss all
-# 选择所有带有"中文"的字幕
--ss name="中文":for=all
+# select all subs containing "English"
+-ss name="English":for=all
 ```
 
 ```
@@ -386,23 +384,23 @@ More Help:
 
   --custom-range
 
-下载点播内容时, 仅下载部分分片.
+Download only part of the segments when downloading vod content.
 
-时间格式为 MM:SS 或 HH:MM:SS，省略起点表示从头开始，省略终点表示下载到末尾.
-时间范围按分片起始时间筛选（包含起止边界），保留完整分片，不进行精确裁切.
+Use MM:SS or HH:MM:SS. Omit the start to download from the beginning, or omit the end to download to the end.
+Time ranges select segments by their start times, including both boundaries. Whole segments are retained; no precise trimming is performed.
 
-例如:
-# 下载[0,10]共11个分片
+Examples:
+# Download [0,10], a total of 11 segments
 --custom-range 0-10
-# 下载从序号10开始的后续分片
+# Download subsequent segments starting from index 10
 --custom-range 10-
-# 下载前100个分片
+# Download the first 100 segments
 --custom-range -99
-# 下载第5分钟到20分钟的内容
+# Download content from the 05:00 to 20:00
 --custom-range 05:00-20:00
-# 跳过前26秒，下载后续内容
+# Skip the first 26 seconds and download the remaining content
 --custom-range 00:26-
-# 仅下载前26秒的内容（可能包含跨越26秒边界的完整分片）
+# Download only the first 26 seconds (whole segments may extend beyond 26 seconds)
 --custom-range -00:26
 ```
 
@@ -411,81 +409,81 @@ More Help:
 
   --save-pattern
 
-使用变量设置各轨道的输出文件名主体，程序自动追加输出扩展名.
+Set each track's output filename stem using variables. The output extension is appended automatically.
 
-* <SaveName>: --save-name 指定的保存名称，未指定时为空
-* <Id>: 轨道下载任务ID
-* <Codecs>: 编码信息 (如 avc1.64001f, mp4a.40.2)
-* <Language>: 语言代码 (如 en, zh-CN)
-* <Resolution>: 视频分辨率 (如 1920x1080)
-* <Bandwidth>: 码率数值，单位 bit/s (如 5000000)
-* <MediaType>: 媒体类型 (VIDEO, AUDIO, SUBTITLES)
-* <Channels>: 音频声道信息
-* <FrameRate>: 视频帧率
-* <VideoRange>: 视频动态范围 (如 SDR, HDR10)
-* <GroupId>: 流组标识符
-* <Name>: 流名称或 IPTV 频道名称
+* <SaveName>: name specified by --save-name, or empty when omitted
+* <Id>: track download task ID
+* <Codecs>: codec information (e.g. avc1.64001f, mp4a.40.2)
+* <Language>: language code (e.g. en, zh-CN)
+* <Resolution>: video resolution (e.g. 1920x1080)
+* <Bandwidth>: bitrate value in bit/s (e.g. 5000000)
+* <MediaType>: media type (VIDEO, AUDIO, SUBTITLES)
+* <Channels>: audio channel information
+* <FrameRate>: video frame rate
+* <VideoRange>: video dynamic range (e.g. SDR, HDR10)
+* <GroupId>: stream group identifier
+* <Name>: stream name or IPTV channel name
 
-变量区分大小写，缺失的信息替换为空字符串. 模板不需要包含扩展名.
+Variables are case-sensitive. Missing values become empty strings. Do not include the output extension in the pattern.
 
-例如:
-# 按分辨率命名视频
+Examples:
+# Name video tracks by resolution
 --save-name video --save-pattern "<SaveName>_<Resolution>"
-# 加入码率 (bit/s)
+# Include bitrate (bit/s)
 --save-name video --save-pattern "<SaveName>_<Resolution>_<Bandwidth>bps"
-# 按语言和声道命名音轨
+# Name audio tracks by language and channels
 --save-name audio --save-pattern "<SaveName>_<Language>_<Channels>"
-# 用任务ID区分多个配置相同的轨道
+# Use task IDs to distinguish tracks with the same configuration
 --save-name video --save-pattern "<SaveName>_<Id>_<Codecs>"
 ```
 
 </details>
 
-## FFmpeg 分片合并
+## FFmpeg segment merging
 
-使用 FFmpeg 9 或更新版本时，杜比视界内容可正常合并和混流；旧版或无法识别版本的 FFmpeg 会保留二进制合并及关闭 FFmpeg 混流的兼容保护。手动指定的二进制合并和 mkvmerge 混流仍然有效。
+With FFmpeg 9 or newer, Dolby Vision content can be merged and muxed normally. Older or unrecognized FFmpeg versions retain the compatibility safeguards: binary merging and disabled FFmpeg muxing. Explicit binary merging and mkvmerge muxing remain available.
 
-默认使用 `--ffmpeg-concat-mode LOCAL_HTTP`：通过仅监听 `127.0.0.1` 的临时输入提供可随机读取的连续字节流，逐个打开分片，不生成整份合并中间文件，也不受分片数量造成的文件句柄和命令行长度限制。
+The default, `--ffmpeg-concat-mode LOCAL_HTTP`, serves a seekable byte stream through a temporary input listening only on `127.0.0.1`. Segments are opened one at a time without writing a full intermediate file or hitting file-handle and command-line limits caused by segment counts.
 
-- `LOCAL_HTTP`：默认的本机虚拟输入，保留 concat 协议的字节拼接方式。
-- `PROTOCOL`：回退到原有 `concat:文件1|文件2|…`，直接打开全部分片；大量分片仍可能遇到文件句柄上限。
-- `DEMUXER`：使用 concat 文件列表，逐文件处理媒体时间轴，结果可能与字节拼接不同。
+- `LOCAL_HTTP`: the default local virtual input, preserving byte concatenation through the concat protocol.
+- `PROTOCOL`: fall back to `concat:file1|file2|…`, opening all segments directly; large inputs can still exhaust file handles.
+- `DEMUXER`: use a concat file list, processing each file's media timeline; results can differ from byte concatenation.
 
-原有 `--use-ffmpeg-concat-demuxer` 继续支持，命令行选择优先于配置文件；同一层同时指定两种写法时，启用的旧参数优先。该模式选项仅影响 FFmpeg 分片合并；二进制合并、独立 init 的多段拼接及直播管道仍使用各自的处理流程。
+The existing `--use-ffmpeg-concat-demuxer` remains supported. Command-line choices override configuration defaults; when both forms are supplied at the same level, the enabled legacy option takes precedence. The mode only affects FFmpeg segment merging; binary merging, independently initialized sections, and live pipe muxing keep their respective processing flows.
 
-## 直播回看
+## Live catch-up
 
 ```bash
-# 回看一小时前开始的节目，下载 30 分钟并混流为 MKV
+# Start one hour ago, download 30 minutes and mux to MKV
 NuGet "URL" --live-catchup "01:00:00" --live-record-limit "00:30:00" --live-real-time-merge -M mkv
 
-# 按节目日期时间回看；未指定时区时使用本地时区
+# Start at a specific date/time; uses the local timezone when none is specified
 NuGet "URL" --live-catchup "2026-10-10T21:00:00+08:00" --live-record-limit "00:30:00" --live-real-time-merge -M mkv
 
-# 需要清单提供可靠的时间信息，且起点仍在服务端回看窗口内。
-# 按完整分片下载，边界可能略有偏差；未设置录制时长时继续录制直到停止。
+# Requires reliable manifest timing and a start within the server's catch-up window.
+# Downloads whole segments, so boundaries may differ slightly; without a recording limit, continues until stopped.
 ```
 
-## 其他
-从 v0.1.5 开始，可以尝试开启 `live-pipe-mux` 来代替以上命令
+## Others
+From v0.1.5, you can try to enable `live-pipe-mux` instead of the above command
 
 > [!NOTE]
-> 如果网络环境不够稳定，请不要开启 `live-pipe-mux`。管道内数据读取由 ffmpeg 负责，在某些环境下容易丢失直播数据。
+> If the network environment is not stable, do not enable `live-pipe-mux`. The data read in the pipeline is handled by ffmpeg, and it is easy to lose live data in some environments.
 
-从 v0.1.8 开始，能够通过设置环境变量 `RE_LIVE_PIPE_OPTIONS` 来改变 `live-pipe-mux` 时 ffmpeg 的某些选项。
-
----
-
-**免责声明**
-
-本软件基于 [MIT License](LICENSE) 开源，按"原样"提供，不附带任何明示或暗示的保证（包括但不限于对适销性、特定用途适用性的保证）。在任何情况下，作者均不对因使用本软件而产生的任何直接或间接损失承担责任。
-
-**合法使用**
-
-本软件仅用于学习和技术研究目的。使用者应遵守所在国家或地区的法律法规，仅下载和获取拥有合法权限的流媒体内容。任何非法或侵权使用行为均与原作者无关，使用者需自行承担全部法律责任。
+From v0.1.8, you can set the environment variable `RE_LIVE_PIPE_OPTIONS` to change some options of ffmpeg when `live-pipe-mux` is enabled.
 
 ---
 
-## 赞助
+**Disclaimer**
+
+This software is open-sourced under the [MIT License](LICENSE) and is provided "as is", without any express or implied warranties (including but not limited to the warranties of merchantability and fitness for a particular purpose). In no event shall the authors be liable for any direct or indirect damages arising from the use of this software.
+
+**Legal Use**
+
+This software is intended for learning and technical research purposes only. Users shall comply with applicable laws and regulations in their country or region, and only download streaming content for which they have legal permission. Any illegal or infringing use is unrelated to the original author, and users shall bear all legal responsibilities themselves.
+
+---
+
+## Donate
 
 <a href="https://www.buymeacoffee.com/nilaoda" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/default-orange.png" alt="Buy Me A Coffee" height="41" width="174"></a>
