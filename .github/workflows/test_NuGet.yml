@@ -21,8 +21,12 @@ jobs:
       - name: Build
         run: dotnet build src/NuGet.sln
 
+      - name: Install ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
       - name: Test
         run: dotnet test src/NuGet.sln
 
       - name: Completion resource
+        if: always()
         run: dotnet run --project src/NuGet -- --generate-completion powershell | head -5
