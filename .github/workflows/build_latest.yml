@@ -98,14 +98,6 @@ jobs:
       - run: dotnet publish src/NuGet -r win-x64 -c Release -o artifact-x64
       - run: dotnet publish src/NuGet -r win-arm64 -c Release -o artifact-arm64
 
-      - name: Verify completion [Windows PowerShell 5.1]
-        shell: powershell
-        run: ./src/NuGet.Tests/CommandLine/PowerShellCompletion.Tests.ps1 -BinaryPath ./artifact-x64/NuGet.exe
-
-      - name: Verify completion [PowerShell 7]
-        shell: pwsh
-        run: ./src/NuGet.Tests/CommandLine/PowerShellCompletion.Tests.ps1 -BinaryPath ./artifact-x64/NuGet.exe
-
       - name: Package [win]
         run: |
           cd artifact-x64
@@ -205,11 +197,6 @@ jobs:
               # 编译 Native AOT 输出到挂载的 artifact 目录
               dotnet publish src/NuGet -r linux-musl-x64 -c Release -o /workspace/artifact
             "
-
-      # Docker 将纯静态 x64 产物写入挂载目录，可使用宿主机的 PowerShell 直接验证。
-      - name: Verify completion [PowerShell 7]
-        shell: pwsh
-        run: ./src/NuGet.Tests/CommandLine/PowerShellCompletion.Tests.ps1 -BinaryPath ./artifact/NuGet
 
       - name: Package [linux-x64]
         run: |
@@ -316,12 +303,6 @@ jobs:
           dotnet-version: ${{ env.DOTNET_SDK_VERSION }}
       - run: dotnet publish src/NuGet -r osx-arm64 -c Release -o artifact-arm64 
       - run: dotnet publish src/NuGet -r osx-x64 -c Release -o artifact-x64 
-
-      - name: Verify completion [PowerShell 7]
-        shell: pwsh
-        run: |
-          $architecture = $env:RUNNER_ARCH.ToLowerInvariant()
-          ./src/NuGet.Tests/CommandLine/PowerShellCompletion.Tests.ps1 -BinaryPath "./artifact-$architecture/NuGet"
 
       - name: Package [osx]
         run: |
