@@ -19,13 +19,13 @@ jobs:
           dotnet-version: ${{ env.DOTNET_SDK_VERSION }}
 
       - name: Build
-        run: dotnet build src/NuGet.sln
+        run: dotnet build src/NuGet.sln -c Release
 
       - name: Install ffmpeg
         run: sudo apt-get update && sudo apt-get install -y ffmpeg
 
       - name: Test
-        run: dotnet test src/NuGet.sln
+        run: dotnet test src/NuGet.sln -c Release --no-build
 
       - name: Completion resource
         if: always()
